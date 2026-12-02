@@ -1,0 +1,137 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Product } from "../data/catalog";
+import { useStore } from "../context/StoreContext";
+import { spawnCrumbsFromElement } from "../utils/crumbsCanvas";
+import { updateRelativeMouse } from "../utils/mouseTracker";
+
+interface ProductCardProps {
+  product: Product;
+  isSquare?: boolean;
+  className?: string;
+}
+
+export const ProductCard: React.FC<ProductCardProps> = ({
+  product,
+  isSquare = true,
+  className = "",
+}) => {
+  const { addToCart } = useStore();
+  const minQty = product.minQty ?? 1;
+  const [qty, setQty] = useState(minQty);
+
+  const hasSecond = product.images.length > 1;
+  const priceDisplay = product.priceLabel || `₹${product.price}`;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    addToCart(product, qty);
+    setQty(minQty);
+  };
+
+  return (
+    <form className={`Product_Item ${className}`} onSubmit={handleSubmit}>
+      <Link
+        to={`/products/${product.slug}`}
+        className={`Product_Item_Image Fluid ${isSquare ? "Square" : ""} ${
+          hasSecond ? "Has_Second" : ""
+        }`}
+      >
+        <img src={product.images[0]} alt={product.title} loading="lazy" />
+
+        {hasSecond && (
+          <div className="Product_Item_Second_Image Fluid">
+            <img src={product.images[1]} alt={product.title} loading="lazy" />
+          </div>
+        )}
+
+        {product.ingredients.map((ing, idx) => (
+          <div
+            key={`${ing.label}-${idx}`}
+            className="Product_Item_Ingredient"
+            style={
+              {
+                "--top": ing.top,
+                "--left": ing.left,
+                "--rotation": ing.rotation,
+              } as React.CSSProperties
+            }
+          >
+            <span>{ing.label}</span>
+          </div>
+        ))}
+      </Link>
+
+      <div>
+        <Link to={`/products/${product.slug}`}>
+          <h3 className="Product_Item_Title">{product.title}</h3>
+          {product.format && (
+            <>
+              <span className="Format">{product.format}</span>
+              {product.weight && (
+                <>
+                  <span className="Separator_Dot" />
+                  <span className="Weight">{product.weight}</span>
+                </>
+              )}
+            </>
+          )}
+        </Link>
+      </div>
+
+      <div className="Product_Item_Content">
+        <div className="Infos">
+          <span className="Price">{priceDisplay}</span>
+        </div>
+
+        <div className="Quantity_Selector">
+          <div
+            className="Minus_Button Quantity_Selector_Button"
+            onMouseEnter={(e) => spawnCrumbsFromElement(e.currentTarget)}
+            onClick={(e) => {
+              spawnCrumbsFromElement(e.currentTarget);
+              setQty((q) => Math.max(minQty, q - 1));
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label="Decrease quantity"
+          >
+            <span>-</span>
+          </div>
+
+          <input
+            type="number"
+            name="quantity"
+            value={qty}
+            readOnly
+            aria-label="Quantity"
+          />
+
+          <div
+            className="Plus_Button Quantity_Selector_Button"
+            onMouseEnter={(e) => spawnCrumbsFromElement(e.currentTarget)}
+            onClick={(e) => {
+              spawnCrumbsFromElement(e.currentTarget);
+              setQty((q) => Math.min(999, q + 1));
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label="Increase quantity"
+          >
+            <span>+</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="Product_Item_Submit_Container Relative_To_Mouse"
+        onMouseEnter={updateRelativeMouse}
+        onMouseLeave={updateRelativeMouse}
+      >
+        <button type="submit" className="Product_Item_Submit">
+          Add to cart
+        </button>
+      </div>
+    </form>
+  );
+};
