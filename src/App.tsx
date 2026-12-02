@@ -17,6 +17,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { WholesalePage } from "./pages/WholesalePage";
 import { ContactPage } from "./pages/ContactPage";
 import { AdminPage } from "./pages/AdminPage";
+import { buildWhatsAppUrl } from "./utils/whatsapp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -100,6 +101,19 @@ const LayoutShell: React.FC = () => {
       </main>
 
       <Footer />
+
+      <a
+        href={buildWhatsAppUrl("Hi Bake Me A Wish! I'd like to place an order.")}
+        target="_blank"
+        rel="noreferrer"
+        className="WhatsApp_Float_Btn"
+        aria-label="Order on WhatsApp"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.16C10.57 20.16 9.11 19.76 7.84 19.01L7.54 18.83L4.42 19.65L5.25 16.61L5.05 16.3C4.23 14.99 3.79 13.47 3.79 11.91C3.79 7.37 7.49 3.67 12.04 3.67C14.24 3.67 16.31 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.16 12.05 20.16Z" />
+        </svg>
+        <span>WhatsApp Order</span>
+      </a>
     </>
   );
 };
