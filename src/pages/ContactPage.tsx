@@ -4,6 +4,7 @@ import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 import { openWhatsAppOrder } from "../utils/whatsapp";
 import { SeoMetadata } from "../components/SeoMetadata";
+import { MAPS_URL } from "../data/localBusiness";
 
 export const ContactPage: React.FC = () => {
   const { showToast } = useStore();
@@ -56,6 +57,8 @@ export const ContactPage: React.FC = () => {
         <p style={{ marginBottom: "1.5rem", fontSize: "1.05rem" }}>
           3/131, Vikrant Khand 3, Vikrant Khand, Gomti Nagar, Lucknow • +91 77059 82880
         </p>
+
+        <p style={{ marginBottom: "1.5rem" }}><a className="Local_Text_Link" href={MAPS_URL} target="_blank" rel="noreferrer">Open bakery location &amp; directions on Google Maps ↗</a></p>
 
         <form className="Contact_Form" onSubmit={handleSubmit}>
           <div className="Form_Field">
