@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Product } from "../data/catalog";
 import { useStore } from "../context/StoreContext";
@@ -20,6 +20,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const minQty = product.minQty ?? 1;
   const [qty, setQty] = useState(minQty);
 
+  const cardRef = useRef<HTMLFormElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setShown(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const photoPending = product.images[0]?.includes("photo-coming-soon");
   const hasSecond = product.images.length > 1;
   const defaultVariant = product.variants?.find((v) => v.available !== false);
   const unavailable = !!product.variants?.length && !defaultVariant;
@@ -33,14 +48,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   return (
-    <form className={`Product_Item ${className}`} onSubmit={handleSubmit}>
+    <form ref={cardRef} className={`Product_Item ${shown ? "Product_Item_Entered" : ""} ${className}`} onSubmit={handleSubmit}>
       <Link
         to={`/products/${product.slug}`}
         className={`Product_Item_Image Fluid ${isSquare ? "Square" : ""} ${
           hasSecond ? "Has_Second" : ""
-        }`}
+        } ${photoPending ? "Product_Photo_Pending" : ""}`}
       >
         <img src={product.images[0]} alt={product.imageNote ? product.imageNote : product.title} loading="lazy" />
+
+        {photoPending && <span className="Pending_Product_Title" aria-hidden="true">{product.title}</span>}
 
         {hasSecond && (
           <div className="Product_Item_Second_Image Fluid">

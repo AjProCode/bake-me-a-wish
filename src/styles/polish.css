@@ -1,0 +1,126 @@
+/* Editorial polish: warm patisserie colours, light motion, no loading screen. */
+:root {
+  --bmw-espresso: #382821;
+  --bmw-rose: #c98789;
+  --bmw-cream: #fcf7f2;
+  --bmw-copper: #8c574d;
+}
+.Hero_Section { background: var(--bmw-espresso); }
+.Hero_Wrapper {
+  isolation: isolate;
+  padding: clamp(2rem, 6vw, 7rem);
+  justify-content: center;
+  height: min(94vh, 970px);
+  min-height: 610px;
+  max-height: none;
+}
+.Hero_Back_Img {
+  left: auto; right: 0; width: 70%; z-index: -1;
+  background: var(--bmw-espresso);
+  overflow: hidden;
+}
+.Hero_Back_Img img {
+  opacity: .96;
+  object-position: 55% 49%;
+}
+.Hero_Wrapper::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, #382821 5%, #382821eb 25%, #38282175 54%, #3828210d 85%),
+              linear-gradient(180deg, #21141075 0%, transparent 32%, #21141035 100%);
+}
+.Hero_Content { align-items: center; }
+.Hero_Heading_wrapper { width: min(100%, 790px); }
+.Hero_Eyebrow {
+  color: #f4d7c9; font-size: .76rem; line-height: 1.35;
+  text-transform: uppercase; letter-spacing: .17em; font-weight: 600;
+  display: flex; align-items: center; gap: .7rem; margin: 0 0 1.25rem;
+}
+.Hero_Eyebrow span { display: inline-block; width: 30px; height: 1px; background: #d8ae97; }
+.Hero_Heading {
+  font: 400 clamp(4rem, 7.6vw, 8.2rem)/.96 Georgia, 'Times New Roman', serif;
+  color: #fff5e9; letter-spacing: -.065em; text-transform: none;
+  margin: 0; text-wrap: balance;
+}
+.Hero_Heading > span { display: block; line-height: inherit; }
+.Hero_Heading em { font-weight: 400; color: #e8b9ac; }
+.Hero_Subtitle {
+  color: #fbebe1; font-size: clamp(1.03rem, 1.5vw, 1.35rem);
+  line-height: 1.48; max-width: 425px; margin: 1.5rem 0 1.85rem;
+}
+.Hero_Float { position: static; width: fit-content; display: block; }
+.Hero_Float_Inner {
+  font: 600 .83rem/1.1 var(--text-font);
+  text-transform: uppercase; letter-spacing: .09em;
+  aspect-ratio: auto; border-radius: 999px; padding: 1.05rem 1.5rem;
+  background: #f4d3c8; color: #382821; transform: none;
+  display: inline-flex; gap: 1.25rem; border: 1px solid #f4d3c8;
+  min-height: 52px; transition: transform .32s ease, background .32s ease, color .32s ease;
+}
+.Hero_Float_Inner span { font-size: 1.2rem; transition: transform .3s ease; }
+.Hero_Float_Inner:hover { mask: none; -webkit-mask: none; transform: translateY(-3px); background: #fff4e7; }
+.Hero_Float_Inner:hover span { transform: translate(3px,-3px); }
+.Hero_Float_Inner:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.Hero_Heading_wrapper > * { animation: bmw-hero-in .7s cubic-bezier(.2,.8,.2,1) both; }
+.Hero_Heading { animation-delay: .06s; }
+.Hero_Subtitle { animation-delay: .13s; }
+.Hero_Float { animation-delay: .22s; }
+@keyframes bmw-hero-in { from { opacity: .72; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 768px) {
+  .Hero_Wrapper { height: 87svh; min-height: 550px; padding: 5.75rem 1.35rem 3.6rem; justify-content: flex-end; }
+  .Hero_Back_Img { width: 100%; }
+  .Hero_Back_Img img { object-position: center 32%; }
+  .Hero_Wrapper::after { background: linear-gradient(180deg,#2114107a 0%,#21141012 30%,#382821df 67%,#382821 100%); }
+  .Hero_Heading_wrapper { display: block; width: 100%; }
+  .Hero_Heading { font-size: clamp(3.15rem,11.6vw,5rem); line-height: .99; letter-spacing: -.06em; }
+  .Hero_Eyebrow { font-size: .68rem; letter-spacing: .12em; margin-bottom: .9rem; }
+  .Hero_Subtitle { font-size: 1rem; margin: 1.1rem 0 1.4rem; max-width: 315px; }
+  .Hero_Float { width: fit-content; }
+}
+/* Catalogue cards: refined, airy typography and gentle picture interactions. */
+.Product_Item_Title {
+  font-family: Georgia, 'Times New Roman', serif; font-weight: 400;
+  font-variation-settings: normal; text-transform: none;
+  font-size: clamp(1.32rem, 2.15vw, 1.84rem); color: var(--bmw-espresso);
+  letter-spacing: -.035em; line-height: 1.15; margin-top: .5rem;
+}
+.Product_Item_Image {
+  margin-bottom: 1.2rem; border-radius: 1rem;
+  box-shadow: 0 8px 26px #513b3010;
+  transition: box-shadow .38s ease, transform .38s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) {
+  .Product_Item_Image:hover { transform: translateY(-3px); box-shadow: 0 15px 32px #513b3024; }
+}
+.Product_Item_Entered { animation: bmw-card-in .52s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes bmw-card-in { from { opacity: .78; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+.Product_Item_Submit_Container { background: #f1d1c8; border-color: #f1d1c8; }
+.Product_Item_Submit_Container::before { background: #86554a; }
+.Product_Item_Submit_Container:hover { border-color: #86554a; }
+.Product_Item_Submit { color: var(--bmw-espresso); font-size: clamp(1rem, 1.35vw, 1.15rem); letter-spacing: .055em; }
+.Product_Item_Submit_Container:hover .Product_Item_Submit { transform: scale(.97); }
+.Product_Item_Ingredient { background-color: #fae7dc; color: #382821; font-size: .75rem; letter-spacing: .025em; }
+.Product_Photo_Note {
+  left: .65rem; right: .65rem; bottom: .65rem;
+  border-radius: .5rem; background: rgba(255, 248, 239, .94);
+  color: var(--bmw-copper); font-size: .7rem;
+  box-shadow: 0 2px 10px #38282110; padding: .45rem .65rem;
+}
+.Product_Photo_Pending > img { object-fit: contain; background: #f5eae1; }
+.Pending_Product_Title {
+  position: absolute; top: 53%; left: 12%; right: 12%; transform: translateY(-50%);
+  font: 400 clamp(1.05rem, 2.7vw, 2.4rem)/1.15 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em; color: #795241; text-align: center; pointer-events: none;
+}
+.Product_Photo_Pending:hover .Pending_Product_Title { color: #4e3028; }
+.Product_Main_Frame.Product_Photo_Pending { background: #f5eae1; }
+.Product_Details_Title { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; color: var(--bmw-espresso); letter-spacing: -.04em; }
+.Product_Main_Frame, .Product_Details_Col { animation: bmw-hero-in .5s cubic-bezier(.2,.8,.2,1) both; }
+.Product_Details_Col { animation-delay: .08s; }
+.Product_Description { line-height: 1.55; }
+.Collection_Header .SectionTitle { color: var(--bmw-espresso); }
+.Collection_Grid { row-gap: 4rem; }
+@media (prefers-reduced-motion: reduce) {
+  .Hero_Heading_wrapper > *, .Product_Item_Entered, .Product_Main_Frame, .Product_Details_Col { animation: none !important; }
+  .Product_Item_Image, .Hero_Float_Inner, .Hero_Float_Inner span { transition: none !important; }
+  .Product_Item_Image:hover, .Hero_Float_Inner:hover, .Hero_Float_Inner:hover span { transform: none !important; }
+}

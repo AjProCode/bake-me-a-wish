@@ -20,7 +20,7 @@ function chunkArray<T>(items: T[], size: number): T[][] {
 
 export const HomePage: React.FC = () => {
   const { products } = useStore();
-  const [activeTab, setActiveTab] = useState<"cookies" | "cakes" | "treats">("cookies");
+  const [activeTab, setActiveTab] = useState<"cookies" | "cakes" | "treats">("cakes");
   const [cookiePage, setCookiePage] = useState(0);
   const [cakePage, setCakePage] = useState(0);
   const [treatPage, setTreatPage] = useState(0);
@@ -107,7 +107,6 @@ export const HomePage: React.FC = () => {
     animatePageSwap(() => setCurrentPageIndex(nextIdx));
   };
 
-  const heroWords = ["SWEET", "MOMENTS.", "MADE", "SPECIAL."];
   const marqueeRepeat = Array.from({ length: 8 }, () => "BESTSELLERS");
 
   return (
@@ -136,14 +135,12 @@ export const HomePage: React.FC = () => {
 
           <div className="Hero_Content">
             <div className="Hero_Heading_wrapper">
-              <h1 className="Hero_Heading Cool_Text_Anim Words">
-                {heroWords.map((w, idx) => (
-                  <span key={`${w}-${idx}`} className="Word">
-                    <span>{w}</span>
-                  </span>
-                ))}
+              <p className="Hero_Eyebrow"><span /> Handcrafted in Lucknow · 100% eggless</p>
+              <h1 className="Hero_Heading">
+                <span>Sweet moments.</span>
+                <span>Made <em>special.</em></span>
               </h1>
-
+              <p className="Hero_Subtitle">Thoughtfully baked cakes, cookies &amp; little indulgences, made just for you.</p>
               <div className="Hero_Float">
                 <a
                   href="#hero-anchor"
@@ -153,11 +150,11 @@ export const HomePage: React.FC = () => {
                     e.preventDefault();
                     spawnCrumbsFromElement(e.currentTarget);
                     document.getElementById("hero-anchor")?.scrollIntoView({
-                      behavior: "smooth",
+                      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
                     });
                   }}
                 >
-                  Indulge
+                  Explore the menu <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
