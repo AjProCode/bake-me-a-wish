@@ -3,6 +3,7 @@ import { useStore } from "../context/StoreContext";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 import { openWhatsAppOrder } from "../utils/whatsapp";
+import { SeoMetadata } from "../components/SeoMetadata";
 
 export const ContactPage: React.FC = () => {
   const { showToast } = useStore();
@@ -37,6 +38,12 @@ export const ContactPage: React.FC = () => {
 
   return (
     <section className="Section Contact_Form_Section Parallax_Wrapper SectionPadded">
+      <SeoMetadata
+        title="Contact & Order Cakes in Lucknow | Bake Me A Wish"
+        description="Contact Bake Me A Wish to order custom eggless cakes, cookies and desserts in Gomti Nagar, Lucknow. Find our address, phone number and WhatsApp ordering details."
+        path="/pages/contact"
+        keywords="order cake Lucknow, bakery contact Gomti Nagar, Bake Me A Wish phone, cake delivery Lucknow"
+      />
       <div className="Contact_Form_Container">
         <h1 className="Form_Header Cool_Text_Anim Words">
           {"CONTACT US".split(" ").map((w, idx) => (

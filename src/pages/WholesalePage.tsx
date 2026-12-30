@@ -2,12 +2,19 @@ import React from "react";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 import { buildWhatsAppUrl } from "../utils/whatsapp";
+import { SeoMetadata } from "../components/SeoMetadata";
 
 export const WholesalePage: React.FC = () => {
   useScrollAnimations([]);
 
   return (
     <section className="Section Contact_Form_Section Parallax_Wrapper SectionPadded">
+      <SeoMetadata
+        title="Corporate Gifting & Festive Hampers in Lucknow | Bake Me A Wish"
+        description="Enquire about custom festive hampers, wedding favours, corporate gifting and café bulk orders from Bake Me A Wish in Lucknow, Uttar Pradesh."
+        path="/pages/wholesale"
+        keywords="corporate gifting Lucknow, festive hampers Uttar Pradesh, wedding favours Lucknow, bakery bulk orders"
+      />
       <div className="Contact_Form_Container">
         <h1 className="Form_Header Cool_Text_Anim Words">
           <span className="Word">

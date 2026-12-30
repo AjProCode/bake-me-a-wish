@@ -1,12 +1,19 @@
 import React from "react";
 import { ABOUT_TIMELINE } from "../data/catalog";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
+import { SeoMetadata } from "../components/SeoMetadata";
 
 export const AboutPage: React.FC = () => {
   useScrollAnimations([]);
 
   return (
     <>
+      <SeoMetadata
+        title="About Bake Me A Wish | Home Bakery in Lucknow, UP"
+        description="Meet Bake Me A Wish, a women-owned home bakery and baking academy founded by chef Reshu Jindal in Gomti Nagar, Lucknow, Uttar Pradesh."
+        path="/pages/about"
+        keywords="Bake Me A Wish Lucknow, women-owned bakery Uttar Pradesh, baking academy Lucknow, home baker Gomti Nagar"
+      />
       <section className="Section Page_Section SectionPadded Parallax_Wrapper">
         <h1 className="SectionTitle Cool_Text_Anim Words">
           {"ABOUT US".split(" ").map((w, i) => (

@@ -5,6 +5,7 @@ import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { ProductCard } from "../components/ProductCard";
 import { spawnCrumbsFromElement } from "../utils/crumbsCanvas";
 import { updateRelativeMouse } from "../utils/mouseTracker";
+import { SeoMetadata, SITE_URL } from "../components/SeoMetadata";
 
 const DEFAULT_FLAVOURS: Record<"cakes" | "cookies" | "treats", string[]> = {
   cakes: [
@@ -55,6 +56,44 @@ export const ProductPage: React.FC = () => {
 
   const activeVariant = product.variants?.[selectedVariantIdx];
   const displayPrice = activeVariant ? activeVariant.price : product.price;
+  const productCategory =
+    product.category === "cakes"
+      ? "eggless cake"
+      : product.category === "cookies"
+      ? "cookies"
+      : "desserts";
+  const productSchema = useMemo<Record<string, unknown>>(() => {
+    const offers: Record<string, unknown> = {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/products/${product.slug}`,
+      seller: { "@id": `${SITE_URL}/#bakery` },
+    };
+    const availableVariants =
+      product.variants?.filter((variant) => variant.available !== false) ?? [];
+    if (availableVariants.length > 1) {
+      offers["@type"] = "AggregateOffer";
+      offers.lowPrice = Math.min(...availableVariants.map((variant) => variant.price));
+      offers.highPrice = Math.max(...availableVariants.map((variant) => variant.price));
+      offers.offerCount = availableVariants.length;
+      delete offers.price;
+    } else if (availableVariants.length === 1) {
+      offers.price = availableVariants[0].price;
+    }
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.title,
+      description: product.description,
+      image: product.images.map((image) => new URL(image, SITE_URL).toString()),
+      sku: product.slug,
+      brand: { "@type": "Brand", name: "Bake Me A Wish" },
+      offers,
+    };
+  }, [product]);
 
   const availableFlavours = useMemo(() => {
     if (product.flavours && product.flavours.length > 0) return product.flavours;
@@ -111,6 +150,15 @@ export const ProductPage: React.FC = () => {
 
   return (
     <section className="Section SectionPadded Product_Page_Section Parallax_Wrapper">
+      <SeoMetadata
+        title={`${product.title} in Lucknow | Bake Me A Wish`}
+        description={`${product.description} Order fresh ${productCategory} from Bake Me A Wish in Gomti Nagar, Lucknow, Uttar Pradesh. 48-hour advance booking.`}
+        path={`/products/${product.slug}`}
+        keywords={`${product.title} Lucknow, ${product.title} Uttar Pradesh, ${product.category} Gomti Nagar, Bake Me A Wish`}
+        image={product.images[0]}
+        ogType="product"
+        structuredData={productSchema}
+      />
       <div className="Product_Hero_Grid">
         {/* LEFT: IMAGE + THUMBNAILS */}
         <div className="Product_Media">

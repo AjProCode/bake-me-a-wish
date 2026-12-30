@@ -6,6 +6,7 @@ import { useStore } from "../context/StoreContext";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { ProductCard } from "../components/ProductCard";
 import { GrowText } from "../components/GrowText";
+import { SeoMetadata } from "../components/SeoMetadata";
 import { spawnCrumbsFromElement } from "../utils/crumbsCanvas";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 
@@ -111,6 +112,12 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
+      <SeoMetadata
+        title="Eggless Cakes & Cookies in Lucknow, UP | Bake Me A Wish"
+        description="Order 100% eggless custom cakes, cookies, brownies and festive hampers from Bake Me A Wish, a home bakery in Gomti Nagar, Lucknow, Uttar Pradesh. Fresh to order."
+        path="/"
+        keywords="eggless cakes Lucknow, custom cake Gomti Nagar, bakery Lucknow Uttar Pradesh, cookies Lucknow, brownies Lucknow, Bake Me A Wish"
+      />
       {/* 1. HERO SECTION */}
       <section className="Section Hero_Section Dark_Section">
         <div className="Hero_Wrapper Parallax_Wrapper">

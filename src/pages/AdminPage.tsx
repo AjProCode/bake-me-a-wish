@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Product } from "../data/catalog";
 import { useStore } from "../context/StoreContext";
+import { SeoMetadata } from "../components/SeoMetadata";
 
 const BMW_GALLERY = [
   "/images/bmw/cake_white_pearl.jpg",
@@ -160,6 +161,13 @@ export const AdminPage: React.FC = () => {
       className="Section SectionPadded"
       style={{ paddingTop: "140px", minHeight: "85vh" }}
     >
+      <SeoMetadata
+        title="Product Admin | Bake Me A Wish"
+        description="Product administration for Bake Me A Wish."
+        path="/admin"
+        keywords="Bake Me A Wish admin"
+        robots="noindex,nofollow"
+      />
       <div
         style={{
           display: "flex",

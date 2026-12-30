@@ -2,6 +2,7 @@ import React from "react";
 import { useStore } from "../context/StoreContext";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { ProductCard } from "../components/ProductCard";
+import { SeoMetadata } from "../components/SeoMetadata";
 
 interface CollectionPageProps {
   type: "cookies" | "cakes" | "treats";
@@ -18,9 +19,36 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ type }) => {
       : type === "cakes"
       ? "CELEBRATION & TEA CAKES"
       : "BROWNIES, CUPCAKES & TREATS";
+  const seo =
+    type === "cookies"
+      ? {
+          title: "Eggless Cookies & Granola in Lucknow | Bake Me A Wish",
+          description:
+            "Order fresh-baked cookies, gluten-free ragi cookies and granola in Gomti Nagar, Lucknow. Handmade by Bake Me A Wish with 48-hour advance booking.",
+          keywords: "cookies Lucknow, ragi cookies Lucknow, eggless cookies Uttar Pradesh, granola Gomti Nagar",
+        }
+      : type === "cakes"
+      ? {
+          title: "Custom Eggless Cakes in Lucknow, UP | Bake Me A Wish",
+          description:
+            "Order 100% eggless celebration cakes and tea cakes in Gomti Nagar, Lucknow. Custom flavours and designs, freshly baked with 48-hour advance booking.",
+          keywords: "eggless cake Lucknow, custom birthday cake Lucknow, celebration cakes Gomti Nagar, tea cakes Uttar Pradesh",
+        }
+      : {
+          title: "Brownies, Cupcakes & Desserts in Lucknow | Bake Me A Wish",
+          description:
+            "Browse handmade brownies, cupcakes, muffins, Tres Leches and eggless tiramisu from Bake Me A Wish in Gomti Nagar, Lucknow, Uttar Pradesh.",
+          keywords: "brownies Lucknow, cupcakes Gomti Nagar, eggless tiramisu Lucknow, desserts Uttar Pradesh",
+        };
 
   return (
     <section className="Section SectionPadded Collection_Header Parallax_Wrapper">
+      <SeoMetadata
+        title={seo.title}
+        description={seo.description}
+        path={`/collections/${type}`}
+        keywords={seo.keywords}
+      />
       <div
         className={type === "cookies" ? "Collection_Header Pink_Title" : "Collection_Header"}
         style={{ paddingTop: 0 }}
@@ -34,42 +62,44 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ type }) => {
         </h1>
 
         <div className="Collection_Intro">
-          {type === "cookies" ? (
-            <>
-              <p>
-                Classic favourites baked fresh in Gomti Nagar, Lucknow — from gooey Choco Chip and
-                traditional Nankhatai to Gluten-Free Ragi Cookies loaded with almonds, oats, and
-                flax seeds.
-              </p>
-              <p>
-                Available in Half kg and 1 kg packs, plus our slow-toasted Wholesome Granola. 48
-                hours advance order.
-              </p>
-            </>
-          ) : type === "cakes" ? (
-            <>
-              <p>
-                100% eggless Celebration Cakes (½ kg &amp; 1 kg) and Tea Time Cakes crafted fresh to
-                order. Custom flavours, fondant themes, and bespoke designs available upon request.
-              </p>
-              <p>
-                48-hour advance order • 50% advance at booking and 50% at pickup; delivery at
-                actuals.
-              </p>
-            </>
-          ) : (
-            <>
-              <p>
-                Rich fudgy Brownies, Cupcakes (minimum 4 per flavour), Muffins (minimum 4 per
-                flavour), 200g Tres Leches tubs, and eggless Tiramisu — handmade with love.
-              </p>
-              <p>
-                Add items to your cart and send your order directly to Bake Me A Wish on WhatsApp
-                (+91 77059 82880).
-              </p>
-            </>
-          )}
+            {type === "cookies" ? (
+              <>
+                <p>
+                  Classic favourites baked fresh in Gomti Nagar, Lucknow — from gooey Choco Chip and
+                  traditional Nankhatai to Gluten-Free Ragi Cookies loaded with almonds, oats, and
+                  flax seeds.
+                </p>
+                <p>
+                  Available in Half kg and 1 kg packs, plus our slow-toasted Wholesome Granola. 48
+                  hours advance order.
+                </p>
+              </>
+            ) : type === "cakes" ? (
+              <>
+                <p>
+                  100% eggless Celebration Cakes (½ kg &amp; 1 kg) and Tea Time Cakes crafted fresh
+                  to order. Custom flavours, fondant themes, and bespoke designs available upon
+                  request.
+                </p>
+                <p>
+                  48-hour advance order • 50% advance at booking and 50% at pickup; delivery at
+                  actuals.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Rich fudgy Brownies, Cupcakes (minimum 4 per flavour), Muffins (minimum 4 per
+                  flavour), 200g Tres Leches tubs, and eggless Tiramisu — handmade with love.
+                </p>
+                <p>
+                  Add items to your cart and send your order directly to Bake Me A Wish on WhatsApp
+                  (+91 77059 82880).
+                </p>
+              </>
+            )}
         </div>
+
       </div>
 
       <div className="Collection_Grid">
