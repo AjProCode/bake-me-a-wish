@@ -21,7 +21,7 @@ import { buildWhatsAppUrl } from "./utils/whatsapp";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LayoutShell: React.FC = () => {
+export const LayoutShell: React.FC = () => {
   const location = useLocation();
   const frontCanvasRef = useRef<HTMLCanvasElement>(null);
   const pageLoadPathRef = useRef<SVGPathElement>(null);

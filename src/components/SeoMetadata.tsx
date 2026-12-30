@@ -1,8 +1,8 @@
-import React, { useEffect } from "react";
+import React, { createContext, useContext, useEffect } from "react";
 
 export const SITE_URL = "https://www.bakemeawish.store";
 
-interface SeoMetadataProps {
+export interface SeoMetadataProps {
   title: string;
   description: string;
   path: string;
@@ -12,6 +12,9 @@ interface SeoMetadataProps {
   structuredData?: Record<string, unknown>;
   robots?: string;
 }
+
+// Build-time renderer collects the exact metadata used by the client.
+export const SeoCaptureContext = createContext<((props: SeoMetadataProps) => void) | null>(null);
 
 function setMeta(attribute: "name" | "property", key: string, content: string): void {
   let element = document.head.querySelector<HTMLMetaElement>(
@@ -35,6 +38,8 @@ export const SeoMetadata: React.FC<SeoMetadataProps> = ({
   structuredData,
   robots = "index,follow",
 }) => {
+  const capture = useContext(SeoCaptureContext);
+  if (capture) capture({ title, description, path, keywords, image, ogType, structuredData, robots });
   useEffect(() => {
     const url = new URL(path, SITE_URL).toString();
     const imageUrl = new URL(image, SITE_URL).toString();

@@ -125,6 +125,8 @@ export const HomePage: React.FC = () => {
             <img
               src="/images/bmw/dish_17.jpg"
               alt="Bake Me A Wish Lucknow — Chocolate hazelnut strawberry cake"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 
