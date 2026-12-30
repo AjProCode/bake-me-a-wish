@@ -56,12 +56,31 @@ function documentFor(meta, markup = "") {
 
 const paths = [...new Set(publicPaths)];
 if (paths.length !== publicPaths.length) throw new Error("Duplicate catalogue routes");
+const pageImages = new Map();
 for (const path of paths) {
   const { markup, metadata } = render(path);
   if (!markup.includes("<h1")) throw new Error(`Missing page heading at ${path}`);
   const output = join(dist, path === "/" ? "index.html" : `${path.slice(1)}.html`);
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, documentFor(metadata, markup));
+
+  // Expose genuine, relevant bakery photographs to image search. Product pages
+  // only advertise photos confirmed by their Product schema, never placeholders
+  // or example photographs that might illustrate a different flavour.
+  const primaryMarkup = markup.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+  const candidates = path.startsWith("/products/")
+    ? (metadata.structuredData?.image || [])
+    : [...primaryMarkup.matchAll(/<img\b[^>]*>/gi)].flatMap(([tag]) => {
+      const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
+      const alt = tag.match(/\balt="([^"]*)"/)?.[1] || "";
+      return src && alt && !/photo coming soon|flavou?r may vary|example design|exact flavour/i.test(alt) ? [src] : [];
+    });
+  const images = [...new Set(candidates.map(src => new URL(src, site).href))].filter(url => {
+    const parsed = new URL(url);
+    return parsed.origin === site && /^\/images\/bmw\/.+\.(?:jpe?g|webp|png)$/i.test(parsed.pathname)
+      && !parsed.pathname.includes("styled-background");
+  });
+  pageImages.set(path, images);
 }
 
 // Client-only admin and any local-only product links must never inherit the
@@ -75,8 +94,11 @@ await writeFile(join(dist, "spa.html"), documentFor({
   robots: "noindex,follow",
 }));
 
-const urls = paths.map((path) => `  <url><loc>${escape(site + path)}</loc></url>`).join("\n");
+const urls = paths.map((path) => {
+  const images = pageImages.get(path).map(url => `<image:image><image:loc>${escape(url)}</image:loc></image:image>`);
+  return `  <url><loc>${escape(site + path)}</loc>${images.length ? `\n    ${images.join("\n    ")}\n  ` : ""}</url>`;
+}).join("\n");
 await writeFile(join(dist, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`);
 await rm(fileURLToPath(new URL("../.seo-render/", import.meta.url)), { recursive: true, force: true });
 console.log(`Pre-rendered ${paths.length} public routes with matching sitemap and HTML metadata.`);
