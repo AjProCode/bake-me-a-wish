@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { ProductCard } from "../components/ProductCard";
@@ -85,6 +86,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ type }) => {
                   48-hour advance order • 50% advance at booking and 50% at pickup; delivery at
                   actuals.
                 </p>
+                <Link className="Local_Text_Link" to="/pages/custom-cakes-lucknow">Explore custom birthday &amp; celebration cake designs ↗</Link>
               </>
             ) : (
               <>

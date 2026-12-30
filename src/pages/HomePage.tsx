@@ -112,7 +112,7 @@ export const HomePage: React.FC = () => {
   return (
     <>
       <SeoMetadata
-        title="Eggless Cakes & Cookies in Lucknow, UP | Bake Me A Wish"
+        title="Eggless Bakery & Custom Cakes in Lucknow | Bake Me A Wish"
         description="Order 100% eggless custom cakes, cookies, brownies and festive hampers from Bake Me A Wish in Gomti Nagar, Lucknow. Freshly baked to order."
         path="/"
         keywords="eggless cakes Lucknow, custom cake Gomti Nagar, bakery Lucknow Uttar Pradesh, cookies Lucknow, brownies Lucknow, Bake Me A Wish"
@@ -140,12 +140,12 @@ export const HomePage: React.FC = () => {
           </div>
           <div className="Hero_Content">
             <div className="Hero_Heading_wrapper">
-              <p className="Hero_Eyebrow"><span /> Handcrafted in Lucknow · 100% eggless</p>
+              <p className="Hero_Eyebrow"><span /> Gomti Nagar, Lucknow · 100% eggless</p>
               <h1 className="Hero_Heading">
                 <span>Sweet moments.</span>
                 <span>Made <em>special.</em></span>
               </h1>
-              <p className="Hero_Subtitle">Thoughtfully baked cakes, cookies &amp; little indulgences, made just for you.</p>
+              <p className="Hero_Subtitle">Thoughtfully baked custom cakes, cookies &amp; little indulgences, made just for you.</p>
               <div className="Hero_Float">
                 <a
                   href="#hero-anchor"
@@ -188,6 +188,7 @@ export const HomePage: React.FC = () => {
             bakery crafting custom celebration cakes, aromatic tea-time loaves, fudgy brownies,
             cookies, cupcakes, and tiramisu fresh to order with 48-hour advance booking.
           </p>
+          <div className="Local_Home_Links"><Link to="/pages/custom-cakes-lucknow">Custom birthday cakes ↗</Link><Link to="/menu">See menu &amp; prices ↗</Link></div>
         </div>
 
         <div

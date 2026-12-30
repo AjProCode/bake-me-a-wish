@@ -14,6 +14,9 @@ export const publicPaths = [
   "/pages/about",
   "/pages/contact",
   "/pages/wholesale",
+  "/menu",
+  "/pages/custom-cakes-lucknow",
+  "/pages/baking-workshops-lucknow",
   ...ALL_PRODUCTS.map(({ slug }) => `/products/${slug}`),
 ];
 

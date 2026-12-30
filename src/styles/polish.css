@@ -174,3 +174,43 @@
   .Hero_Joy_Stamp { right: 7%; bottom: auto; top: 22%; font-size: .69rem; width: 80px; outline-offset: -6px; }
 }
 @media (prefers-reduced-motion: reduce) { .Hero_Joy_Stamp { animation: none !important; } }
+
+/* Helpful local search pages, visually aligned with the boutique storefront. */
+.Local_Search_Page { padding-top: clamp(130px, 11vw, 170px); max-width: 1450px; margin-inline: auto; color: var(--bmw-espresso); }
+.Local_Page_Intro { max-width: 800px; }
+.Local_Eyebrow { color: #99594f; font: 800 .78rem/1.4 var(--text-font); letter-spacing: .12em; margin: 0 0 1rem; }
+.Local_Search_Page h1 { font: 400 clamp(2.5rem,5.4vw,5.1rem)/1.04 Georgia,serif; letter-spacing: -.05em; margin: 0 0 1.1rem; }
+.Local_Search_Page h2 { font: 400 clamp(1.9rem,3vw,2.7rem)/1.12 Georgia,serif; letter-spacing: -.035em; margin: 0 0 1rem; }
+.Local_Search_Page p, .Local_Search_Page li { font-size: 1.05rem; line-height: 1.55; }
+.Local_Actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin: 1.7rem 0; }
+.Local_Button { display: inline-block; padding: .9rem 1.4rem; background: #f1d1c8; color: #382821; border-radius: 100px; font-weight: 700; line-height: 1.3; transition: background .25s ease, transform .25s ease; }
+.Local_Button:hover { background: #e9b6a9; transform: translateY(-2px); }
+.Local_Text_Link, .Local_Home_Links a { color: #895145; line-height: 1.4; text-decoration: underline; text-underline-offset: .3rem; font-weight: 600; }
+.Local_Home_Links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .95rem; }
+.Local_Menu_Nav { display: flex; flex-wrap: wrap; gap: .65rem; padding: 1.15rem 0; }
+.Local_Menu_Nav a { border: 1px solid #d9baa9; border-radius: 100px; padding: .65rem .95rem; line-height: 1.3; }
+.Local_Menu_Section { margin: 3.5rem 0; scroll-margin-top: 120px; }
+.Local_Menu_List { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem 1rem; margin: 1.2rem 0; }
+.Local_Menu_Row { display:flex; justify-content:space-between; align-items:center; gap: .6rem; padding: 1.1rem; border-radius: .85rem; background: #faf4ef; border: 1px solid #eee0d6; transition: background .25s ease, transform .25s ease; }
+.Local_Menu_Row:hover { background: #f5e2d8; transform: translateY(-2px); }
+.Local_Menu_Row strong { display:block; font-family:Georgia,serif; font-size: 1.08rem; line-height:1.25; font-weight:400; }
+.Local_Menu_Row small { display:block; margin-top: .3rem; color: #765d53; font-size: .78rem; line-height:1.35; }
+.Local_Menu_Price { font-size:.9rem; line-height:1.35; font-weight:700; text-align:right; flex-shrink:0; max-width:45%; }
+.Local_Info_Box { padding: clamp(1.3rem,4vw,3rem); margin: 3rem 0; border-radius: 1.35rem; background: #f3e3d8; }
+.Local_Info_Box ol { padding-left: 1.5rem; }
+.Local_Info_Box li { margin: .6rem 0; }
+.Local_Cake_Hero { display:grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items:center; }
+.Local_Cake_Hero > img { display:block; width:100%; height:auto; aspect-ratio: 4/5; object-fit:cover; border-radius: 1.5rem; }
+.Local_Design_Gallery { display:grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 1.5rem; }
+.Local_Design_Gallery figure { margin:0; }
+.Local_Design_Gallery img { width:100%; aspect-ratio: 3/4; object-fit:cover; border-radius:1rem; }
+.Local_Design_Gallery figcaption { font-size: .82rem; line-height:1.4; margin-top: .45rem; }
+.Local_FAQ details { padding: 1rem .2rem; border-bottom:1px solid #e6d9ce; }
+.Local_FAQ summary { font-size:1.08rem; font-weight:700; cursor:pointer; line-height:1.4; }
+.Local_FAQ p { margin: .8rem 0 0; max-width:750px; }
+@media(max-width:850px) {
+  .Local_Menu_List,.Local_Cake_Hero { grid-template-columns: 1fr; }
+  .Local_Cake_Hero { gap:1rem; }
+  .Local_Design_Gallery { grid-template-columns:repeat(2,1fr); }
+}
+@media(prefers-reduced-motion:reduce){.Local_Button,.Local_Menu_Row{transition:none}.Local_Button:hover,.Local_Menu_Row:hover{transform:none}}

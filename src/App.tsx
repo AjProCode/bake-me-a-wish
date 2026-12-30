@@ -16,6 +16,9 @@ import { ProductPage } from "./pages/ProductPage";
 import { AboutPage } from "./pages/AboutPage";
 import { WholesalePage } from "./pages/WholesalePage";
 import { ContactPage } from "./pages/ContactPage";
+import { LocalMenuPage } from "./pages/LocalMenuPage";
+import { CustomCakesLucknowPage } from "./pages/CustomCakesLucknowPage";
+import { BakingWorkshopsLucknowPage } from "./pages/BakingWorkshopsLucknowPage";
 import { AdminPage } from "./pages/AdminPage";
 import { buildWhatsAppUrl } from "./utils/whatsapp";
 
@@ -101,6 +104,9 @@ export const LayoutShell: React.FC = () => {
           <Route path="/pages/about" element={<AboutPage />} />
           <Route path="/pages/wholesale" element={<WholesalePage />} />
           <Route path="/pages/contact" element={<ContactPage />} />
+          <Route path="/menu" element={<LocalMenuPage />} />
+          <Route path="/pages/custom-cakes-lucknow" element={<CustomCakesLucknowPage />} />
+          <Route path="/pages/baking-workshops-lucknow" element={<BakingWorkshopsLucknowPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -4,6 +4,7 @@ import { useStore } from "../context/StoreContext";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 import { buildWhatsAppUrl, WHATSAPP_DISPLAY } from "../utils/whatsapp";
 import { GrowText } from "./GrowText";
+import { MAPS_URL } from "../data/localBusiness";
 
 export const Footer: React.FC = () => {
   const { showToast } = useStore();
@@ -122,6 +123,10 @@ export const Footer: React.FC = () => {
                   WhatsApp: {WHATSAPP_DISPLAY}
                 </a>
                 <a href="tel:+917705982880">Call: {WHATSAPP_DISPLAY}</a>
+                <a href={MAPS_URL} target="_blank" rel="noreferrer">Find us on Google Maps ↗</a>
+                <Link to="/menu">Full bakery menu &amp; prices</Link>
+                <Link to="/pages/custom-cakes-lucknow">Custom birthday cakes in Lucknow</Link>
+                <Link to="/pages/baking-workshops-lucknow">Baking classes in Lucknow</Link>
 
                 <div className="Footer_Socials" style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
                   <a

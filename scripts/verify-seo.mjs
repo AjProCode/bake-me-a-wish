@@ -14,7 +14,7 @@ const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => {
 const catalog = await readFile(new URL("../src/data/catalog.ts", import.meta.url), "utf8");
 const products = [...catalog.matchAll(/^\s*slug:\s*"([^"]+)"/gm)].map((match) => `/products/${match[1]}`);
 const expected = ["/", "/collections/cakes", "/collections/cookies", "/collections/treats",
-  "/pages/about", "/pages/contact", "/pages/wholesale", ...products];
+  "/pages/about", "/pages/contact", "/pages/wholesale", "/menu", "/pages/custom-cakes-lucknow", "/pages/baking-workshops-lucknow", ...products];
 assert.equal(paths.length, new Set(paths).size, "Duplicate URL in sitemap");
 assert.deepEqual([...paths].sort(), [...new Set(expected)].sort(), "Sitemap and live catalogue differ");
 
