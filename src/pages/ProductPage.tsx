@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { ALL_PRODUCTS, Product } from "../data/catalog";
 import { useStore } from "../context/StoreContext";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { ProductCard } from "../components/ProductCard";
@@ -25,13 +26,31 @@ const DEFAULT_FLAVOURS: Record<"cakes" | "cookies" | "treats", string[]> = {
 
 export const ProductPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { products } = useStore();
+  const product = products.find((p) => p.slug === slug);
+  if (!product) {
+    return (
+      <section className="Section SectionPadded">
+        <SeoMetadata
+          title="Product not found | Bake Me A Wish"
+          description="Explore our eggless cakes, cookies and treats."
+          path={`/products/${encodeURIComponent(slug ?? "")}`}
+          keywords=""
+          robots="noindex,follow"
+        />
+        <h1>Product not found</h1>
+        <p>This item is not in the current catalogue.</p>
+        <p><Link to="/collections/cakes">Browse our cakes</Link> or <Link to="/collections/cookies">cookies</Link>.</p>
+      </section>
+    );
+  }
+  return <ProductDetails key={product.slug} product={product} />;
+};
+
+const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
   const { products, addToCart } = useStore();
-
-  const product = useMemo(
-    () => products.find((p) => p.slug === slug) || products[0],
-    [products, slug]
-  );
-
+  const slug = product.slug;
+  const isPublished = ALL_PRODUCTS.some((item) => item.slug === slug);
   const minQty = product.minQty ?? 1;
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
@@ -158,6 +177,7 @@ export const ProductPage: React.FC = () => {
         image={product.images[0]}
         ogType="product"
         structuredData={productSchema}
+        robots={isPublished ? "index,follow" : "noindex,follow"}
       />
       <div className="Product_Hero_Grid">
         {/* LEFT: IMAGE + THUMBNAILS */}
@@ -166,6 +186,8 @@ export const ProductPage: React.FC = () => {
             <img
               src={product.images[activeImgIdx] || product.images[0]}
               alt={product.title}
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 
