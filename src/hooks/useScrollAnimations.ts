@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function useScrollAnimations(deps: unknown[] = []) {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       // Hero parallax + rounded bottom morph
       if (window.innerWidth > 768) {
@@ -100,6 +101,7 @@ export function useScrollAnimations(deps: unknown[] = []) {
 
       // Word slide-up animations
       document.querySelectorAll<HTMLElement>(".Cool_Text_Anim.Words").forEach((anim) => {
+        if (anim.classList.contains("Hero_Heading")) return;
         const spans = anim.querySelectorAll(".Word > span");
         if (spans.length) {
           gsap.from(spans, {

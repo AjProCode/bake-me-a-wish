@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { ALL_PRODUCTS, Product } from "../data/catalog";
+import { refreshCatalogPhotos } from "../data/photoMigration";
 
 export interface CartItem {
   key: string;
@@ -53,7 +54,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       const saved = localStorage.getItem("bm_products_v1");
-      return saved ? JSON.parse(saved) : ALL_PRODUCTS;
+      return saved ? refreshCatalogPhotos(JSON.parse(saved)) : ALL_PRODUCTS;
     } catch {
       return ALL_PRODUCTS;
     }
@@ -88,7 +89,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem("bm_cart_v2");
-      return saved ? JSON.parse(saved) : [];
+      return saved ? (JSON.parse(saved) as CartItem[]).map((item) => ({ ...item, product: refreshCatalogPhotos([item.product])[0] })) : [];
     } catch {
       return [];
     }
@@ -133,10 +134,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     referencePhoto?: string,
     referencePhotoName?: string
   ) => {
-    const resolvedVariant =
-      variantLabel || (product.variants && product.variants[0]?.label) || undefined;
-    const resolvedPrice =
-      unitPrice ?? (product.variants && product.variants[0]?.price) ?? product.price;
+    const chosen = product.variants?.find((v) => v.label === variantLabel) ?? product.variants?.find((v) => v.available !== false);
+    if (product.variants?.length && (!chosen || chosen.available === false)) return;
+    quantity = Math.max(product.minQty ?? 1, quantity);
+    const resolvedVariant = chosen?.label ?? variantLabel;
+    const resolvedPrice = chosen?.price ?? unitPrice ?? product.price;
     const flavourKey = clubbedFlavours?.length ? clubbedFlavours.join("+") : "";
     const key = `${product.slug}::${resolvedVariant || "default"}::${flavourKey}::${
       referencePhotoName || ""
@@ -171,7 +173,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       removeItem(key);
       return;
     }
-    setCart((prev) => prev.map((i) => (i.key === key ? { ...i, quantity } : i)));
+    setCart((prev) => prev.map((i) => (i.key === key ? { ...i, quantity: Math.max(i.product.minQty ?? 1, quantity) } : i)));
   };
 
   const removeItem = (key: string) => {

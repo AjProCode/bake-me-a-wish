@@ -21,11 +21,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const [qty, setQty] = useState(minQty);
 
   const hasSecond = product.images.length > 1;
+  const defaultVariant = product.variants?.find((v) => v.available !== false);
+  const unavailable = !!product.variants?.length && !defaultVariant;
   const priceDisplay = product.priceLabel || `₹${product.price}`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    addToCart(product, qty);
+    if (unavailable) return;
+    addToCart(product, qty, defaultVariant?.label, defaultVariant?.price);
     setQty(minQty);
   };
 
@@ -37,15 +40,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           hasSecond ? "Has_Second" : ""
         }`}
       >
-        <img src={product.images[0]} alt={product.title} loading="lazy" />
+        <img src={product.images[0]} alt={product.imageNote ? product.imageNote : product.title} loading="lazy" />
 
         {hasSecond && (
           <div className="Product_Item_Second_Image Fluid">
-            <img src={product.images[1]} alt={product.title} loading="lazy" />
+            <img src={product.images[1]} alt={product.imageNote ? product.imageNote : product.title} loading="lazy" />
           </div>
         )}
 
-        {product.ingredients.map((ing, idx) => (
+        {product.imageNote && !product.images[0]?.includes("photo-coming-soon") && (
+          <span className="Product_Photo_Note">{product.imageNote}</span>
+        )}
+
+        {!product.images[0]?.includes("photo-coming-soon") && product.ingredients.map((ing, idx) => (
           <div
             key={`${ing.label}-${idx}`}
             className="Product_Item_Ingredient"
@@ -128,8 +135,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         onMouseEnter={updateRelativeMouse}
         onMouseLeave={updateRelativeMouse}
       >
-        <button type="submit" className="Product_Item_Submit">
-          Add to cart
+        <button type="submit" className="Product_Item_Submit" disabled={unavailable}>
+          {unavailable ? "Unavailable" : defaultVariant ? `Add ${defaultVariant.label}` : "Add to cart"}
         </button>
       </div>
     </form>

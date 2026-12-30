@@ -24,6 +24,7 @@ export interface Product {
   minQty?: number;
   flavours?: string[];
   images: string[];
+  imageNote?: string;
   ingredients: IngredientBadge[];
   description: string;
   allergyNote: string;
@@ -42,7 +43,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 600,
     priceLabel: "₹600 / ₹1,100",
-    images: ["/images/bmw/cake_white_pearl.jpg", "/images/bmw/cake_wood_box.jpg"],
+    images: ["/images/bmw/cake_white_pearl.jpg"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Fresh Pineapple", top: "26%", left: "26%", rotation: "-12deg" },
       { label: "Whipped Cream", top: "25%", left: "74%", rotation: "16deg" },
@@ -65,7 +67,7 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 650,
     priceLabel: "₹650 / ₹1,200",
-    images: ["/images/bmw/cake_ganache_ferrero.jpg", "/images/bmw/dish_17.jpg"],
+    images: ["/images/bmw/chocolate-celebration-cake.webp", "/images/bmw/chocolate-drip-cake.webp"],
     ingredients: [
       { label: "Rich Cocoa", top: "25%", left: "25%", rotation: "-18deg" },
       { label: "Silky Ganache", top: "28%", left: "73%", rotation: "18deg" },
@@ -88,7 +90,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 700,
     priceLabel: "₹700 / ₹1,300",
-    images: ["/images/bmw/cake_striped_18.jpg", "/images/bmw/cake_60th.jpg"],
+    images: ["/images/bmw/chocolate-drip-cake.webp"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Dark Chocolate", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Cherry Compote", top: "28%", left: "73%", rotation: "15deg" },
@@ -111,7 +114,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 600,
     priceLabel: "₹600 / ₹1,100",
-    images: ["/images/bmw/cake_tropical_2025.jpg", "/images/bmw/cake_white_pearl.jpg"],
+    images: ["/images/bmw/custom-theme-cake.webp"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Caramel Praline", top: "24%", left: "26%", rotation: "-12deg" },
       { label: "Butterscotch", top: "26%", left: "74%", rotation: "18deg" },
@@ -134,7 +138,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 850,
     priceLabel: "₹850 / ₹1,500",
-    images: ["/images/bmw/cake_ganache_ferrero.jpg", "/images/bmw/cake_60th.jpg"],
+    images: ["/images/bmw/cake_ganache_ferrero.jpg", "/images/bmw/chocolate-celebration-cake.webp"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Belgian Couverture", top: "26%", left: "28%", rotation: "-14deg" },
       { label: "Dark Truffle", top: "28%", left: "72%", rotation: "16deg" },
@@ -158,7 +163,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,400",
-    images: ["/images/bmw/gallery_10.jpg", "/images/bmw/cake_strawberry_wine.jpg"],
+    images: ["/images/bmw/gallery_10.jpg"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Zesty Lemon", top: "26%", left: "26%", rotation: "-16deg" },
       { label: "Blueberry Compote", top: "27%", left: "73%", rotation: "16deg" },
@@ -181,7 +187,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 700,
     priceLabel: "₹700 / ₹1,300",
-    images: ["/images/bmw/dish_17.jpg", "/images/bmw/cake_ganache_ferrero.jpg"],
+    images: ["/images/bmw/chocolate-drip-cake.webp"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Espresso Roast", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Dark Chocolate", top: "29%", left: "72%", rotation: "18deg" },
@@ -204,7 +211,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 850,
     priceLabel: "₹850 / ₹1,500",
-    images: ["/images/bmw/cake_60th.jpg", "/images/bmw/cake_striped_18.jpg"],
+    images: ["/images/bmw/cake_tropical_2025.jpg"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Salted Caramel", top: "24%", left: "27%", rotation: "-15deg" },
       { label: "Almond Crunch", top: "28%", left: "73%", rotation: "17deg" },
@@ -227,7 +235,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 850,
     priceLabel: "₹850 / ₹1,500",
-    images: ["/images/bmw/cake_strawberry_wine.jpg", "/images/bmw/tartlets_pistachio_rose.jpg"],
+    images: ["/images/bmw/cake_strawberry_wine.jpg"],
+    imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Pistachio", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Damask Rose", top: "28%", left: "73%", rotation: "15deg" },
@@ -251,7 +260,7 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/bmw/tartlets_pistachio_rose.jpg", "/images/bmw/cake_strawberry_wine.jpg"],
+    images: ["/images/bmw/pistachio-rose-loaf-cakes.webp"],
     ingredients: [
       { label: "Roasted Pistachio", top: "26%", left: "28%", rotation: "-14deg" },
       { label: "Rose Petals", top: "28%", left: "73%", rotation: "18deg" },
@@ -274,7 +283,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/bmw/dish_17.jpg", "/images/bmw/tartlets_pistachio_rose.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Dark Chocolate", top: "25%", left: "26%", rotation: "-16deg" },
       { label: "Pistachio", top: "28%", left: "74%", rotation: "15deg" },
@@ -297,7 +307,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/bmw/hamper_diwali_4.jpg", "/images/bmw/cake_white_pearl.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Orange & Lemon", top: "25%", left: "27%", rotation: "-14deg" },
       { label: "Candied Citrus", top: "28%", left: "73%", rotation: "18deg" },
@@ -320,7 +331,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 900,
     priceLabel: "₹900 / ₹1,600",
-    images: ["/images/bmw/hamper_diwali_9.jpg", "/images/bmw/dish_15.jpg"],
+    images: ["/images/bmw/lemon-blueberry-tea-cake.webp"],
+    imageNote: "Berry tea cake example; exact flavour may vary.",
     ingredients: [
       { label: "Cranberries", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Mixed Berries", top: "29%", left: "73%", rotation: "18deg" },
@@ -343,7 +355,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/bmw/hamper_diwali_8.jpg", "/images/bmw/dish_17.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Roasted Coffee", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Golden Caramel", top: "29%", left: "73%", rotation: "16deg" },
@@ -369,7 +382,7 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 650,
     priceLabel: "₹650 / ₹1,200",
-    images: ["/images/bmw/cookie_choc_chip.jpg", "/images/bmw/hamper_diwali_2.jpg"],
+    images: ["/images/bmw/cookie_choc_chip.jpg", "/images/bmw/chocolate-chip-cookies-coffee.webp", "/images/bmw/chocolate-chip-cookies-tray.webp"],
     ingredients: [
       { label: "Belgian Choco", top: "26%", left: "26%", rotation: "-12deg" },
       { label: "Real Butter", top: "26%", left: "73%", rotation: "16deg" },
@@ -393,7 +406,7 @@ export const COOKIES: Product[] = [
     weight: "Gluten Free",
     price: 700,
     priceLabel: "₹700 / ₹1,400",
-    images: ["/images/bmw/cookie_ragi_gf.jpg", "/images/bmw/ragi_cookies_3.jpg"],
+    images: ["/images/bmw/cookie_ragi_gf.jpg", "/images/bmw/ragi_cookies_3.jpg", "/images/bmw/ragi_cookies_1.jpg"],
     ingredients: [
       { label: "Finger Millet (Ragi)", top: "26%", left: "28%", rotation: "-14deg" },
       { label: "Almonds & Oats", top: "27%", left: "73%", rotation: "16deg" },
@@ -417,7 +430,8 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 600,
     priceLabel: "₹600 / ₹1,100",
-    images: ["/images/bmw/hamper_diwali_5.jpg", "/images/bmw/hamper_diwali_2.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Pure Ghee", top: "25%", left: "26%", rotation: "-15deg" },
       { label: "Cardamom", top: "27%", left: "74%", rotation: "18deg" },
@@ -440,7 +454,8 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 600,
     priceLabel: "₹600 / ₹1,100",
-    images: ["/images/bmw/cookie_oats_raisin.jpg", "/images/bmw/hamper_diwali_5.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Toasted Coconut", top: "26%", left: "26%", rotation: "-12deg" },
       { label: "Crisp & Buttery", top: "28%", left: "73%", rotation: "16deg" },
@@ -463,7 +478,8 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 650,
     priceLabel: "₹650 / ₹1,200",
-    images: ["/images/bmw/hamper_diwali_8.jpg", "/images/bmw/cookie_choc_chip.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Roasted Nuts", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Espresso & Cocoa", top: "28%", left: "73%", rotation: "16deg" },
@@ -486,7 +502,8 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 650,
     priceLabel: "₹650 / ₹1,200",
-    images: ["/images/bmw/hamper_diwali_2.jpg", "/images/bmw/cookie_oats_raisin.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Cashews", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Tutti Frutti", top: "27%", left: "73%", rotation: "15deg" },
@@ -509,7 +526,7 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 1400,
     priceLabel: "₹1,400 / kg",
-    images: ["/images/bmw/hamper_diwali_10.jpg", "/images/bmw/hamper_diwali_9.jpg"],
+    images: ["/images/bmw/wholesome-granola-jar.webp", "/images/bmw/hamper_diwali_10.jpg"],
     ingredients: [
       { label: "Roasted Seeds", top: "25%", left: "26%", rotation: "-12deg" },
       { label: "Almonds & Oats", top: "28%", left: "73%", rotation: "16deg" },
@@ -533,7 +550,8 @@ export const TREATS: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/bmw/hamper_diwali_4.jpg", "/images/bmw/cake_ganache_ferrero.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Rich Dark Cocoa", top: "26%", left: "28%", rotation: "-14deg" },
       { label: "Fudgy Crinkle Top", top: "28%", left: "72%", rotation: "15deg" },
@@ -556,7 +574,8 @@ export const TREATS: Product[] = [
     weight: "Flavours upon request",
     price: 1000,
     priceLabel: "₹1,000 / ₹1,800",
-    images: ["/images/bmw/hamper_diwali_8.jpg", "/images/bmw/hamper_diwali_4.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Biscoff / Nutella", top: "26%", left: "28%", rotation: "-14deg" },
       { label: "Fudge Swirls", top: "28%", left: "73%", rotation: "16deg" },
@@ -581,7 +600,8 @@ export const TREATS: Product[] = [
     price: 60,
     priceLabel: "₹60 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/cake_white_pearl.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Madagascar Vanilla", top: "25%", left: "26%", rotation: "-12deg" },
       { label: "Buttercream Swirl", top: "28%", left: "73%", rotation: "16deg" },
@@ -601,7 +621,7 @@ export const TREATS: Product[] = [
     price: 60,
     priceLabel: "₹60 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/cake_ganache_ferrero.jpg"],
+    images: ["/images/bmw/cupcakes_choc.jpg"],
     ingredients: [
       { label: "Dark Cocoa", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Whipped Frosting", top: "28%", left: "73%", rotation: "15deg" },
@@ -621,7 +641,8 @@ export const TREATS: Product[] = [
     price: 80,
     priceLabel: "₹80 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/dish_17.jpg"],
+    images: ["/images/bmw/cupcakes_choc.jpg"],
+    imageNote: "Chocolate cupcake example; exact frosting may vary.",
     ingredients: [
       { label: "Chocolate Truffle", top: "25%", left: "28%", rotation: "-12deg" },
       { label: "Gold Sprinkles", top: "28%", left: "73%", rotation: "16deg" },
@@ -641,7 +662,8 @@ export const TREATS: Product[] = [
     price: 100,
     priceLabel: "₹100 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/cake_strawberry_wine.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Lemon Zest", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Blueberry", top: "27%", left: "74%", rotation: "15deg" },
@@ -661,7 +683,8 @@ export const TREATS: Product[] = [
     price: 100,
     priceLabel: "₹100 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/cake_ganache_ferrero.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Roasted Peanuts", top: "25%", left: "26%", rotation: "-15deg" },
       { label: "Caramel Drip", top: "28%", left: "73%", rotation: "16deg" },
@@ -681,7 +704,8 @@ export const TREATS: Product[] = [
     price: 100,
     priceLabel: "₹100 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/valentine_2026.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Lotus Biscoff", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Cookie Butter", top: "28%", left: "73%", rotation: "15deg" },
@@ -701,7 +725,8 @@ export const TREATS: Product[] = [
     price: 100,
     priceLabel: "₹100 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/cake_strawberry_wine.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Citrus Floral", top: "25%", left: "26%", rotation: "-12deg" },
       { label: "Zesty Cream", top: "28%", left: "73%", rotation: "16deg" },
@@ -722,7 +747,7 @@ export const TREATS: Product[] = [
     price: 70,
     priceLabel: "₹70 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cookie_choc_chip.jpg", "/images/bmw/cupcakes_choc.jpg"],
+    images: ["/images/bmw/choco-chip-muffins.webp"],
     ingredients: [
       { label: "Soft & Moist", top: "25%", left: "26%", rotation: "-12deg" },
       { label: "Choco Chips", top: "28%", left: "73%", rotation: "15deg" },
@@ -742,7 +767,8 @@ export const TREATS: Product[] = [
     price: 80,
     priceLabel: "₹80 each (Min 4)",
     minQty: 4,
-    images: ["/images/bmw/cupcakes_choc.jpg", "/images/bmw/cake_ganache_ferrero.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Double Cocoa", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Melted Chips", top: "28%", left: "73%", rotation: "16deg" },
@@ -762,7 +788,8 @@ export const TREATS: Product[] = [
     weight: "Individual size",
     price: 350,
     priceLabel: "₹350",
-    images: ["/images/bmw/dish_15.jpg", "/images/bmw/valentine_2026.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Three-Milk Soak", top: "25%", left: "28%", rotation: "-14deg" },
       { label: "Whipped Cream", top: "28%", left: "73%", rotation: "15deg" },
@@ -781,7 +808,8 @@ export const TREATS: Product[] = [
     weight: "Individual size",
     price: 400,
     priceLabel: "₹400",
-    images: ["/images/bmw/dish_15.jpg", "/images/bmw/hamper_diwali_9.jpg"],
+    images: ["/images/bmw/dish_15.jpg"],
+    imageNote: "Fruit tres leches example; toppings may vary.",
     ingredients: [
       { label: "Fresh Strawberries", top: "25%", left: "28%", rotation: "-14deg" },
       { label: "Gold Leaf & Cream", top: "28%", left: "73%", rotation: "16deg" },
@@ -800,7 +828,8 @@ export const TREATS: Product[] = [
     weight: "Individual size",
     price: 400,
     priceLabel: "₹400",
-    images: ["/images/bmw/dish_15.jpg", "/images/bmw/cake_wood_box.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Biscoff Milk Soak", top: "25%", left: "28%", rotation: "-12deg" },
       { label: "Speculoos Crumble", top: "28%", left: "73%", rotation: "16deg" },
@@ -819,7 +848,8 @@ export const TREATS: Product[] = [
     weight: "Individual size",
     price: 350,
     priceLabel: "₹350",
-    images: ["/images/bmw/dish_15.jpg", "/images/bmw/dish_17.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Espresso Milk", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Cocoa Cream", top: "28%", left: "73%", rotation: "15deg" },
@@ -839,7 +869,8 @@ export const TREATS: Product[] = [
     weight: "Italian Classic, Reimagined",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/bmw/dish_17.jpg", "/images/bmw/dish_15.jpg"],
+    images: ["/assets/product-photo-coming-soon.svg"],
+    imageNote: "Product photo coming soon.",
     ingredients: [
       { label: "Espresso Soak", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Mascarpone Cream", top: "28%", left: "73%", rotation: "16deg" },
@@ -873,11 +904,11 @@ export const ARCHES_ITEMS: Array<
   { type: "icon", src: "/assets/cake_full.svg", alt: "Cake illustration" },
   { type: "photo", src: "/images/bmw/cookie_choc_chip.jpg", alt: "Choco chip cookies", random: 1 },
   { type: "photo", src: "/images/bmw/dish_15.jpg", alt: "Strawberry Tres Leches tubs", random: 0 },
-  { type: "photo", src: "/images/bmw/tartlets_pistachio_rose.jpg", alt: "Pistachio rose bites", random: 1 },
+  { type: "photo", src: "/images/bmw/pistachio-rose-loaf-cakes.webp", alt: "Pistachio and rose tea cakes", random: 1 },
   { type: "icon", src: "/assets/cookie_full.svg", alt: "Cookie illustration" },
   { type: "photo", src: "/images/bmw/cake_strawberry_wine.jpg", alt: "Fresh strawberry celebration cake", random: 0 },
-  { type: "photo", src: "/images/bmw/hamper_diwali_4.jpg", alt: "Dark chocolate orange almond bark", random: 1 },
-  { type: "photo", src: "/images/bmw/hamper_diwali_10.jpg", alt: "Wholesome granola jar", random: 0 },
+  { type: "photo", src: "/images/bmw/choco-chip-muffins.webp", alt: "Fresh chocolate chip muffins", random: 1 },
+  { type: "photo", src: "/images/bmw/wholesome-granola-jar.webp", alt: "Wholesome granola jar", random: 0 },
   { type: "icon", src: "/assets/cake_full.svg", alt: "Cake illustration" },
 ];
 
@@ -923,7 +954,7 @@ export const ABOUT_TIMELINE = [
   },
   {
     title: "From Custom Cakes to Festive Hampers",
-    image: "/images/bmw/hamper_diwali_10.jpg",
+    image: "/images/bmw/festive-gift-hampers.webp",
     icon: "/assets/cake_full.svg",
     body: "Over the years, Bake Me A Wish has grown into Lucknow's go-to boutique home bakery — crafting bespoke tiered birthday cakes, aromatic pistachio rose tea-time cakes, gluten-free ragi cookies, Tres Leches tubs, Tiramisu, and curated Diwali & celebration hampers.",
   },

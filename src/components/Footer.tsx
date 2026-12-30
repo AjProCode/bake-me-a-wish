@@ -61,10 +61,10 @@ export const Footer: React.FC = () => {
       <section className="Section Newsletter_Section SectionPadded Parallax_Wrapper">
         <div className="Newsletter_Container">
           <div className="Newsletter_Floating_Img Left Parallax_Front" data-p-displace="-35%">
-            <img src="/assets/cake_full.svg" alt="" />
+            <img src="/assets/cake_full.svg" alt="Cake illustration" aria-hidden="true" loading="lazy" />
           </div>
           <div className="Newsletter_Floating_Img Right Parallax_Front" data-p-displace="-35%">
-            <img src="/assets/cookie_full.svg" alt="" />
+            <img src="/assets/cookie_full.svg" alt="Cookie illustration" aria-hidden="true" loading="lazy" />
           </div>
 
           <h2 className="Cool_Text_Anim Lines">Join Our Newsletter</h2>

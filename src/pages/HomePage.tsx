@@ -114,7 +114,7 @@ export const HomePage: React.FC = () => {
     <>
       <SeoMetadata
         title="Eggless Cakes & Cookies in Lucknow, UP | Bake Me A Wish"
-        description="Order 100% eggless custom cakes, cookies, brownies and festive hampers from Bake Me A Wish, a home bakery in Gomti Nagar, Lucknow, Uttar Pradesh. Fresh to order."
+        description="Order 100% eggless custom cakes, cookies, brownies and festive hampers from Bake Me A Wish in Gomti Nagar, Lucknow. Freshly baked to order."
         path="/"
         keywords="eggless cakes Lucknow, custom cake Gomti Nagar, bakery Lucknow Uttar Pradesh, cookies Lucknow, brownies Lucknow, Bake Me A Wish"
       />
@@ -123,7 +123,11 @@ export const HomePage: React.FC = () => {
         <div className="Hero_Wrapper Parallax_Wrapper">
           <div className="Hero_Back_Img Parallax_Back_Hero Fluid">
             <img
-              src="/images/bmw/dish_17.jpg"
+              src="/images/bmw/chocolate-strawberry-hero-960.webp"
+              srcSet="/images/bmw/chocolate-strawberry-hero-640.webp 640w, /images/bmw/chocolate-strawberry-hero-960.webp 960w, /images/bmw/chocolate-strawberry-hero-1200.webp 1200w"
+              sizes="100vw"
+              width={1200}
+              height={1600}
               alt="Bake Me A Wish Lucknow — Chocolate hazelnut strawberry cake"
               fetchPriority="high"
               decoding="async"
@@ -187,7 +191,7 @@ export const HomePage: React.FC = () => {
           className="Parallax_Front Absolute_Img Contain_Fluid"
           data-p-displace="-60%"
         >
-          <img src="/assets/cake.svg" alt="" />
+          <img src="/assets/cake.svg" alt="Cake illustration" aria-hidden="true" loading="lazy" />
         </div>
       </section>
 
@@ -414,6 +418,8 @@ export const HomePage: React.FC = () => {
                 <img
                   src="/images/bmw/cake_white_pearl.jpg"
                   alt="Celebrate with cake at Bake Me A Wish Lucknow"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
