@@ -183,13 +183,14 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
       <div className="Product_Hero_Grid">
         {/* LEFT: IMAGE + THUMBNAILS */}
         <div className="Product_Media">
-          <div className="Product_Main_Frame">
+          <div className={`Product_Main_Frame ${product.images[0]?.includes("photo-coming-soon") ? "Product_Photo_Pending" : ""}`}>
             <img
               src={product.images[activeImgIdx] || product.images[0]}
               alt={product.imageNote || product.title}
               fetchPriority="high"
               decoding="async"
             />
+            {product.images[0]?.includes("photo-coming-soon") && <span className="Pending_Product_Title" aria-hidden="true">{product.title}</span>}
             {product.imageNote && !product.images[0]?.includes("photo-coming-soon") && (
               <span className="Product_Photo_Note">{product.imageNote}</span>
             )}

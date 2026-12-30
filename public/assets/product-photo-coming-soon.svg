@@ -1,9 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-label="Product photo coming soon">
-<rect width="700" height="700" fill="#f4e8df"/>
-<rect x="25" y="25" width="650" height="650" rx="28" fill="none" stroke="#a29384" stroke-width="2"/>
-<g fill="none" stroke="#9e7765" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<rect x="274" y="238" width="152" height="119" rx="18"/><circle cx="350" cy="298" r="33"/><path d="M309 238l12-19h58l12 19"/>
-</g>
-<text x="350" y="418" font-family="Georgia,serif" text-anchor="middle" font-size="31" fill="#4d4d4f">Photo coming soon</text>
-<text x="350" y="455" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" letter-spacing="2" fill="#8d6e5e">BAKE ME A WISH</text>
+  <defs>
+    <radialGradient id="paper" cx=".48" cy=".38" r=".83"><stop stop-color="#fffaf4"/><stop offset="1" stop-color="#eadacf"/></radialGradient>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r=".75" fill="#b49683" opacity=".13"/><circle cx="17" cy="18" r=".5" fill="#b49683" opacity=".15"/></pattern>
+  </defs>
+  <rect width="700" height="700" fill="url(#paper)"/><rect width="700" height="700" fill="url(#grain)"/>
+  <rect x="28" y="28" width="644" height="644" rx="19" fill="none" stroke="#b69a88" stroke-width="1.4"/>
+  <rect x="37" y="37" width="626" height="626" rx="16" fill="none" stroke="#bfaa98" stroke-width=".6"/>
+  <g fill="none" stroke="#a77f68" stroke-width="1.6">
+    <path d="M223 291V241a127 127 0 0 1 254 0v50"/><path d="M234 286v-43a116 116 0 0 1 232 0v43"/>
+    <path d="M277 283c8-14 19-22 29-25m117 25c-8-14-19-22-29-25M288 277l-13-8m137 8 13-8"/>
+    <path d="M350 152c0 16-6 24-17 28 11 4 17 12 17 28 0-16 6-24 17-28-11-4-17-12-17-28Z"/>
+  </g>
+  <text x="350" y="259" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-style="italic" fill="#795241">B</text>
+  <text x="350" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" letter-spacing="3" fill="#795241">BAKE ME A WISH</text>
+  <path d="M300 527h100" stroke="#b69a88" stroke-width="1"/>
+  <text x="350" y="562" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#795241">Photo coming soon</text>
+  <text x="350" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="2" fill="#795241">BAKED FRESH TO ORDER</text>
 </svg>
