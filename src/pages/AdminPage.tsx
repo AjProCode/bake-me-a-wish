@@ -6,6 +6,10 @@ import { SeoMetadata } from "../components/SeoMetadata";
 
 const BMW_GALLERY = [
   "/images/bmw/chocolate-celebration-cake.webp",
+  "/images/bmw/floral-celebration-cake.webp",
+  "/images/bmw/strawberry-birthday-cake.webp",
+  "/images/bmw/quirky-fortieth-birthday-cake.webp",
+  "/images/bmw/red-velvet-cake.webp",
   "/images/bmw/chocolate-drip-cake.webp",
   "/images/bmw/pistachio-rose-loaf-cakes.webp",
   "/images/bmw/lemon-blueberry-tea-cake.webp",

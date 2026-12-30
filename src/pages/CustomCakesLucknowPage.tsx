@@ -7,10 +7,14 @@ import { MAPS_URL } from "../data/localBusiness";
 
 const cakes = CAKES.filter(p => p.subcategory === "Celebration Cakes");
 const designs = [
+  { src: "/images/bmw/floral-celebration-cake.webp", text: "Hand-piped peach roses and sage leaves" },
+  { src: "/images/bmw/strawberry-birthday-cake.webp", text: "Strawberry-topped ‘aging like fine wine’ birthday cake" },
+  { src: "/images/bmw/quirky-fortieth-birthday-cake.webp", text: "Cheeky forty-and-fabulous milestone cake" },
   { src: "/images/bmw/custom-theme-cake.webp", text: "Playful themed celebration cake" },
-  { src: "/images/bmw/chocolate-celebration-cake.webp", text: "Chocolate celebration cake" },
-  { src: "/images/bmw/cake_white_pearl.jpg", text: "Fruit-topped white celebration cake" },
-  { src: "/images/bmw/cake_60th.jpg", text: "Milestone birthday cake" },
+  { src: "/images/bmw/chocolate-celebration-styled-background.webp", text: "Gold-accented chocolate celebration cake", styled: true },
+  { src: "/images/bmw/red-velvet-cake.webp", text: "Red crumb and white frosting celebration cake" },
+  { src: "/images/bmw/chess-theme-birthday-cake.webp", text: "Black-and-gold chess-themed birthday cake" },
+  { src: "/images/bmw/cake_60th.jpg", text: "Elegant milestone birthday cake" },
 ];
 const questions = [
   { q:"Can I order a custom birthday cake in Lucknow?", a:"Yes. Choose a flavour and size from our celebration cake menu, then share your theme, colour palette or reference photo on WhatsApp. Each design is confirmed individually." },
@@ -43,8 +47,8 @@ export const CustomCakesLucknowPage: React.FC = () => (
     </div>
     <div className="Local_Menu_Section">
       <h2>A few cakes we’ve made</h2>
-      <p>Real cake design examples from our bakery. Exact flavour, decoration and size are agreed when you order.</p>
-      <div className="Local_Design_Gallery">{designs.map(d => <figure key={d.src}><img src={d.src} alt={d.text} loading="lazy" decoding="async"/><figcaption>{d.text}</figcaption></figure>)}</div>
+      <p>Real cake design examples from our Lucknow bakery. Exact flavour, decoration and size are agreed when you order. One photograph has a digitally styled background, as noted.</p>
+      <div className="Local_Design_Gallery">{designs.map(d => <figure key={d.src}><img src={d.src} alt={d.text} loading="lazy" decoding="async"/><figcaption>{d.text}{d.styled && <small className="Local_Image_Disclosure"> · AI-styled background</small>}</figcaption></figure>)}</div>
     </div>
     <div className="Local_Info_Box">
       <h2>How to order your custom cake</h2>

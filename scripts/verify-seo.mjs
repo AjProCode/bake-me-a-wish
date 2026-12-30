@@ -17,6 +17,26 @@ const expected = ["/", "/collections/cakes", "/collections/cookies", "/collectio
   "/pages/about", "/pages/contact", "/pages/wholesale", "/menu", "/pages/custom-cakes-lucknow", "/pages/baking-workshops-lucknow", ...products];
 assert.equal(paths.length, new Set(paths).size, "Duplicate URL in sitemap");
 assert.deepEqual([...paths].sort(), [...new Set(expected)].sort(), "Sitemap and live catalogue differ");
+assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), "Missing image sitemap namespace");
+const galleryImages = new Set();
+for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const page = entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const images = [...entry[1].matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m => m[1]);
+  assert.equal(images.length, new Set(images).size, `Duplicate image at ${page}`);
+  for (const image of images) {
+    const url = new URL(image);
+    assert.equal(url.origin, site);
+    assert.ok(url.pathname.startsWith("/images/bmw/") && !url.pathname.includes("styled-background"));
+    await access(new URL(url.pathname.slice(1), dist));
+    galleryImages.add(image);
+  }
+  if (page.endsWith("/pages/custom-cakes-lucknow")) {
+    assert.ok(images.some(image => image.endsWith("floral-celebration-cake.webp")), "New original design photographs missing from image sitemap");
+    assert.ok(images.length >= 7, "Custom cake gallery image coverage incomplete");
+  }
+  if (page.endsWith("/products/nankhatai")) assert.equal(images.length, 0, "Placeholder product should not have sitemap images");
+}
+assert.ok(galleryImages.size >= 15, "Sitemap should expose genuine bakery photographs");
 
 const titles = new Set();
 for (const path of paths) {
@@ -64,3 +84,4 @@ assert.equal(config.cleanUrls, true);
 assert.ok(!config.rewrites.some((rule) => rule.source === "/(.*)"), "Universal homepage fallback masks page HTML");
 assert.ok(config.rewrites.some((rule) => rule.source === "/products/(.*)" && rule.destination === "/spa"));
 console.log(`PASS: ${paths.length} indexable pages, ${products.length} products, unique titles/canonicals, product schema, static content, crawlable links and non-indexable fallback.`);
+console.log(`PASS: ${galleryImages.size} distinct genuine bakery photographs in the image sitemap.`);
