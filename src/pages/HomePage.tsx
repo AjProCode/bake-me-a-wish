@@ -133,6 +133,11 @@ export const HomePage: React.FC = () => {
             />
           </div>
 
+          <div className="Hero_Joy_Stamp" aria-hidden="true">
+            <span className="Hero_Joy_Star">✦</span>
+            <span>ZERO EGGS.<br/>ALL JOY.</span>
+            <span className="Hero_Joy_Star">✦</span>
+          </div>
           <div className="Hero_Content">
             <div className="Hero_Heading_wrapper">
               <p className="Hero_Eyebrow"><span /> Handcrafted in Lucknow · 100% eggless</p>
@@ -145,6 +150,7 @@ export const HomePage: React.FC = () => {
                 <a
                   href="#hero-anchor"
                   className="Hero_Float_Inner"
+                  aria-label="Treat yourself — explore the bakery menu"
                   onMouseEnter={(e) => spawnCrumbsFromElement(e.currentTarget)}
                   onClick={(e) => {
                     e.preventDefault();
@@ -154,7 +160,7 @@ export const HomePage: React.FC = () => {
                     });
                   }}
                 >
-                  Explore the menu <span aria-hidden="true">↗</span>
+                  Treat yourself <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>

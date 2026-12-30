@@ -124,3 +124,53 @@
   .Product_Item_Image, .Hero_Float_Inner, .Hero_Float_Inner span { transition: none !important; }
   .Product_Item_Image:hover, .Hero_Float_Inner:hover, .Hero_Float_Inner:hover span { transform: none !important; }
 }
+
+/* A little original bold personality, balanced by editorial serif type. */
+.Hero_Heading > span:first-child {
+  font-family: var(--hero-font);
+  font-weight: 800;
+  font-size: .77em;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  margin-bottom: .13em;
+}
+.Hero_Joy_Stamp {
+  position: absolute;
+  z-index: 1;
+  right: 6.4%;
+  bottom: 8%;
+  width: clamp(86px, 9vw, 136px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #b44753;
+  color: #fff7e8;
+  box-shadow: 0 6px 22px #24141835;
+  border: 2px solid #e6c2b6;
+  outline: 1px dashed #fff7e8;
+  outline-offset: -8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  font-family: var(--title-font);
+  font-weight: 800;
+  font-size: clamp(.7rem, 1.1vw, .98rem);
+  text-align: center;
+  letter-spacing: .035em;
+  transform: rotate(9deg);
+  pointer-events: none;
+  animation: bmw-stamp-dance 3.4s ease-in-out 2;
+}
+.Hero_Joy_Stamp span { line-height: 1.05; }
+.Hero_Joy_Star { font-size: .66rem; }
+@keyframes bmw-stamp-dance {
+  0%, 100% { transform: rotate(9deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-5px); }
+}
+.Hero_Float_Inner { background: #f4d3c8; font-weight: 800; }
+@media (max-width: 768px) {
+  .Hero_Heading > span:first-child { font-size: .71em; margin-bottom: .25em; }
+  .Hero_Joy_Stamp { right: 7%; bottom: auto; top: 22%; font-size: .69rem; width: 80px; outline-offset: -6px; }
+}
+@media (prefers-reduced-motion: reduce) { .Hero_Joy_Stamp { animation: none !important; } }
