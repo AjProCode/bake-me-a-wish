@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Analytics } from "@vercel/analytics/react";
 import { StoreProvider } from "./context/StoreContext";
 import { mountCrumbCanvas } from "./utils/crumbsCanvas";
 import { Header } from "./components/Header";
@@ -123,6 +124,7 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <StoreProvider>
         <LayoutShell />
+        <Analytics />
       </StoreProvider>
     </BrowserRouter>
   );
