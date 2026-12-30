@@ -29,8 +29,10 @@ for (const path of paths) {
   assert.equal([...head.matchAll(/<link[^>]+rel="canonical"[^>]+>/g)].length, 1);
   assert.ok(head.includes(`rel="canonical" href="${site + path}"`), `Wrong canonical for ${path}`);
   assert.equal([...head.matchAll(/<meta name="description"/g)].length, 1);
+  const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(description && description.length <= 180, `Long description at ${path}`);
   assert.ok(head.includes('name="robots" content="index,follow"'));
-  assert.ok(html.includes('<main>') && html.includes('<h1'), `Missing prerendered content: ${path}`);
+  assert.ok(html.includes('<main ') && html.includes('<h1'), `Missing prerendered content: ${path}`);
   assert.ok(html.includes('href="/collections/cakes"'), `Missing crawlable navigation: ${path}`);
   for (const asset of head.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
     await access(new URL(asset[1].slice(1), dist));
@@ -41,7 +43,13 @@ for (const path of paths) {
     assert.equal(schema.sku, path.split("/").at(-1));
     assert.equal(schema.offers.url, site + path);
     assert.equal(schema.offers.priceCurrency, "INR");
-    assert.ok(schema.name && schema.description && schema.image.length);
+    assert.ok(schema.name && schema.description);
+    if (schema.image) {
+      assert.ok(schema.image.length);
+      for (const photo of schema.image) await access(new URL(new URL(photo).pathname.slice(1), dist));
+    } else {
+      assert.ok(html.includes("Product_Photo_Note") || html.includes("product-photo-coming-soon.svg"), "Missing image disclosure");
+    }
   }
 }
 const home = await read("index.html");

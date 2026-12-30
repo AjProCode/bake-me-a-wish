@@ -5,6 +5,16 @@ import { useStore } from "../context/StoreContext";
 import { SeoMetadata } from "../components/SeoMetadata";
 
 const BMW_GALLERY = [
+  "/images/bmw/chocolate-celebration-cake.webp",
+  "/images/bmw/chocolate-drip-cake.webp",
+  "/images/bmw/pistachio-rose-loaf-cakes.webp",
+  "/images/bmw/lemon-blueberry-tea-cake.webp",
+  "/images/bmw/choco-chip-muffins.webp",
+  "/images/bmw/chocolate-chip-cookies-coffee.webp",
+  "/images/bmw/chocolate-chip-cookies-tray.webp",
+  "/images/bmw/wholesome-granola-jar.webp",
+  "/images/bmw/custom-theme-cake.webp",
+  "/images/bmw/festive-gift-hampers.webp",
   "/images/bmw/cake_white_pearl.jpg",
   "/images/bmw/cake_ganache_ferrero.jpg",
   "/images/bmw/cake_strawberry_wine.jpg",
@@ -130,7 +140,7 @@ export const AdminPage: React.FC = () => {
     e.preventDefault();
     if (!draft.title.trim()) return;
     const finalImages =
-      draft.images.length > 0 ? draft.images : ["/images/bmw/cake_white_pearl.jpg"];
+      draft.images.length > 0 ? draft.images : ["/assets/product-photo-coming-soon.svg"];
     const finalPriceLabel = draft.priceLabel?.trim() || `₹${draft.price.toLocaleString("en-IN")}`;
 
     if (isAdding) {
@@ -142,6 +152,7 @@ export const AdminPage: React.FC = () => {
         ...draft,
         slug: uniqueSlug,
         images: finalImages,
+        imageNote: finalImages.includes("/assets/product-photo-coming-soon.svg") ? "Product photo coming soon." : (JSON.stringify(finalImages) === JSON.stringify(products.find((p) => p.slug === draft.slug)?.images) ? draft.imageNote : undefined),
         priceLabel: finalPriceLabel,
       });
       showToast(`Added "${draft.title}" to the menu!`);
@@ -149,6 +160,7 @@ export const AdminPage: React.FC = () => {
       updateProduct(editingSlug, {
         ...draft,
         images: finalImages,
+        imageNote: finalImages.includes("/assets/product-photo-coming-soon.svg") ? "Product photo coming soon." : (JSON.stringify(finalImages) === JSON.stringify(products.find((p) => p.slug === draft.slug)?.images) ? draft.imageNote : undefined),
         priceLabel: finalPriceLabel,
       });
       showToast(`Updated "${draft.title}"!`);

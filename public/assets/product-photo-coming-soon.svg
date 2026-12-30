@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-label="Product photo coming soon">
+<rect width="700" height="700" fill="#f4e8df"/>
+<rect x="25" y="25" width="650" height="650" rx="28" fill="none" stroke="#a29384" stroke-width="2"/>
+<g fill="none" stroke="#9e7765" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="274" y="238" width="152" height="119" rx="18"/><circle cx="350" cy="298" r="33"/><path d="M309 238l12-19h58l12 19"/>
+</g>
+<text x="350" y="418" font-family="Georgia,serif" text-anchor="middle" font-size="31" fill="#4d4d4f">Photo coming soon</text>
+<text x="350" y="455" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" letter-spacing="2" fill="#8d6e5e">BAKE ME A WISH</text>
+</svg>

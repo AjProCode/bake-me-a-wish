@@ -160,7 +160,7 @@ export const CartDrawer: React.FC = () => {
                             onMouseEnter={(e) => spawnCrumbsFromElement(e.currentTarget)}
                             onClick={(e) => {
                               spawnCrumbsFromElement(e.currentTarget);
-                              updateItemQty(item.key, item.quantity - 1);
+                              if (item.quantity > (item.product.minQty ?? 1)) updateItemQty(item.key, item.quantity - 1);
                             }}
                           >
                             <span>-</span>

@@ -25,9 +25,11 @@ export const LayoutShell: React.FC = () => {
   const location = useLocation();
   const frontCanvasRef = useRef<HTMLCanvasElement>(null);
   const pageLoadPathRef = useRef<SVGPathElement>(null);
+  const lastPath = useRef(location.pathname);
 
   // Lenis smooth scroll + GSAP ScrollTrigger sync
   useEffect(() => {
+    if (window.matchMedia("(max-width: 768px), (prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis();
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -48,7 +50,10 @@ export const LayoutShell: React.FC = () => {
 
   // Curved white SVG pageload wipe on route change
   useEffect(() => {
+    if (lastPath.current === location.pathname) return;
+    lastPath.current = location.pathname;
     window.scrollTo(0, 0);
+    if (window.matchMedia("(max-width: 768px), (prefers-reduced-motion: reduce)").matches) return;
     const path = pageLoadPathRef.current;
     if (!path) return;
     gsap.fromTo(
@@ -64,6 +69,7 @@ export const LayoutShell: React.FC = () => {
 
   return (
     <>
+      <a href="#main-content" className="Skip_Link">Skip to main content</a>
       <svg
         className="pageload"
         xmlns="http://www.w3.org/2000/svg"
@@ -85,7 +91,7 @@ export const LayoutShell: React.FC = () => {
       <SearchPopup />
       <CartDrawer />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/collections/cookies" element={<CollectionPage type="cookies" />} />

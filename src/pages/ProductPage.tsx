@@ -73,20 +73,20 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
 
   useScrollAnimations([slug]);
 
-  const activeVariant = product.variants?.[selectedVariantIdx];
+  const activeVariant = product.variants?.[selectedVariantIdx]?.available !== false ? product.variants?.[selectedVariantIdx] : product.variants?.find((v) => v.available !== false);
+  const unavailable = !!product.variants?.length && !activeVariant;
   const displayPrice = activeVariant ? activeVariant.price : product.price;
-  const productCategory =
-    product.category === "cakes"
-      ? "eggless cake"
-      : product.category === "cookies"
-      ? "cookies"
-      : "desserts";
+  const snippetSuffix = " Order fresh in Gomti Nagar, Lucknow.";
+  const maxDescription = 155 - snippetSuffix.length;
+  const snippetBody = product.description.length <= maxDescription
+    ? product.description
+    : product.description.slice(0, maxDescription - 1).replace(/\s+\S*$/, "") + "…";
   const productSchema = useMemo<Record<string, unknown>>(() => {
     const offers: Record<string, unknown> = {
       "@type": "Offer",
       priceCurrency: "INR",
       price: product.price,
-      availability: "https://schema.org/InStock",
+      availability: unavailable ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       url: `${SITE_URL}/products/${product.slug}`,
       seller: { "@id": `${SITE_URL}/#bakery` },
     };
@@ -107,12 +107,12 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
       "@type": "Product",
       name: product.title,
       description: product.description,
-      image: product.images.map((image) => new URL(image, SITE_URL).toString()),
+      ...(!product.imageNote ? { image: product.images.map((image) => new URL(image, SITE_URL).toString()) } : {}),
       sku: product.slug,
       brand: { "@type": "Brand", name: "Bake Me A Wish" },
       offers,
     };
-  }, [product]);
+  }, [product, unavailable]);
 
   const availableFlavours = useMemo(() => {
     if (product.flavours && product.flavours.length > 0) return product.flavours;
@@ -155,6 +155,7 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
+    if (unavailable) return;
     addToCart(
       product,
       qty,
@@ -171,10 +172,10 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
     <section className="Section SectionPadded Product_Page_Section Parallax_Wrapper">
       <SeoMetadata
         title={`${product.title} in Lucknow | Bake Me A Wish`}
-        description={`${product.description} Order fresh ${productCategory} from Bake Me A Wish in Gomti Nagar, Lucknow, Uttar Pradesh. 48-hour advance booking.`}
+        description={snippetBody + snippetSuffix}
         path={`/products/${product.slug}`}
         keywords={`${product.title} Lucknow, ${product.title} Uttar Pradesh, ${product.category} Gomti Nagar, Bake Me A Wish`}
-        image={product.images[0]}
+        image={product.imageNote ? "/assets/logo.png" : product.images[0]}
         ogType="product"
         structuredData={productSchema}
         robots={isPublished ? "index,follow" : "noindex,follow"}
@@ -185,10 +186,13 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
           <div className="Product_Main_Frame">
             <img
               src={product.images[activeImgIdx] || product.images[0]}
-              alt={product.title}
+              alt={product.imageNote || product.title}
               fetchPriority="high"
               decoding="async"
             />
+            {product.imageNote && !product.images[0]?.includes("photo-coming-soon") && (
+              <span className="Product_Photo_Note">{product.imageNote}</span>
+            )}
           </div>
 
           {product.images.length > 1 && (
@@ -249,8 +253,9 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
                     key={v.id}
                     type="button"
                     className={`bvs-option-btn ${
-                      selectedVariantIdx === idx ? "is-selected" : ""
+                      activeVariant?.id === v.id ? "is-selected" : ""
                     }`}
+                    disabled={v.available === false}
                     onClick={() => setSelectedVariantIdx(idx)}
                   >
                     <span className="bvs-btn-value">{v.id}</span>
@@ -339,7 +344,7 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
           </div>
 
           {/* CELEBRATION CAKE REFERENCE PHOTO UPLOAD */}
-          {product.category === "cakes" && (
+          {product.subcategory === "Celebration Cakes" && (
             <div
               style={{
                 margin: "1.25rem 0",
@@ -468,8 +473,8 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
               onMouseEnter={updateRelativeMouse}
               onMouseLeave={updateRelativeMouse}
             >
-              <button type="submit" className="Product_Item_Submit Product_Hero_Add_Button">
-                Add to cart
+              <button type="submit" className="Product_Item_Submit Product_Hero_Add_Button" disabled={unavailable}>
+                {unavailable ? "Unavailable" : "Add to cart"}
               </button>
             </div>
           </form>
