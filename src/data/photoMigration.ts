@@ -158,7 +158,14 @@ export function refreshCatalogPhotos(products: Product[]): Product[] {
   return products.map((product) => {
     const previous = oldPhotos[product.slug];
     const current = published.get(product.slug);
-    if (!previous || !current || JSON.stringify(product.images) !== JSON.stringify(previous)) return product;
+    if (!current) return product;
+    // Previously deployed placeholders should receive newly verified photos too.
+    // Match the exact published fallback and note, never a locally chosen asset.
+    const isPublishedPlaceholder = product.images.length === 1 &&
+      product.images[0] === "/assets/product-photo-coming-soon.svg" &&
+      product.imageNote === "Product photo coming soon." &&
+      current.images[0] !== "/assets/product-photo-coming-soon.svg";
+    if (!isPublishedPlaceholder && (!previous || JSON.stringify(product.images) !== JSON.stringify(previous))) return product;
     return { ...product, images: current.images, imageNote: current.imageNote };
   });
 }

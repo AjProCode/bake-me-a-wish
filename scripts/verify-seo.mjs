@@ -34,7 +34,10 @@ for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     assert.ok(images.some(image => image.endsWith("floral-celebration-cake.webp")), "New original design photographs missing from image sitemap");
     assert.ok(images.length >= 7, "Custom cake gallery image coverage incomplete");
   }
-  if (page.endsWith("/products/nankhatai")) assert.equal(images.length, 0, "Placeholder product should not have sitemap images");
+  if (page.endsWith("/products/coconut-cookies")) assert.equal(images.length, 0, "Placeholder product should not have sitemap images");
+  if (page.endsWith("/products/nankhatai")) assert.ok(images.some(image => image.endsWith("nankhatai-ghee-shortbread.webp")), "Verified nankhatai photo missing");
+  if (page.endsWith("/products/double-chocolate-muffins")) assert.ok(images.some(image => image.endsWith("double-chocolate-muffin.webp")), "Verified muffin photo missing");
+  if (page.endsWith("/products/three-citrus-tea-cake")) assert.equal(images.length, 0, "Flavour example must not advertise exact product photography");
 }
 assert.ok(galleryImages.size >= 15, "Sitemap should expose genuine bakery photographs");
 

@@ -307,8 +307,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/bmw/citrus-tea-cake-example.webp"],
+    imageNote: "Citrus-glazed tea cake example from our bakery; exact flavour may vary.",
     ingredients: [
       { label: "Orange & Lemon", top: "25%", left: "27%", rotation: "-14deg" },
       { label: "Candied Citrus", top: "28%", left: "73%", rotation: "18deg" },
@@ -430,8 +430,7 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 600,
     priceLabel: "₹600 / ₹1,100",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/bmw/nankhatai-ghee-shortbread.webp"],
     ingredients: [
       { label: "Pure Ghee", top: "25%", left: "26%", rotation: "-15deg" },
       { label: "Cardamom", top: "27%", left: "74%", rotation: "18deg" },
@@ -767,8 +766,7 @@ export const TREATS: Product[] = [
     price: 80,
     priceLabel: "₹80 each (Min 4)",
     minQty: 4,
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/bmw/double-chocolate-muffin.webp"],
     ingredients: [
       { label: "Double Cocoa", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Melted Chips", top: "28%", left: "73%", rotation: "16deg" },
