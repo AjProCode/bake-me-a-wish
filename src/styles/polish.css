@@ -304,3 +304,14 @@
 }
 /* Native quantity buttons retain the original circle styling. */
 button.Quantity_Selector_Button { border: 0; padding: 0; }
+
+/* A presentation note must not compete with the hero photo for width.
+   Preserve the desktop photo-and-thumbnails arrangement and place the
+   existing note below the image, just as we do on narrow screens. */
+@media (min-width: 769px) {
+  .Product_Media { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .Product_Media:has(.Product_Thumbnails) { grid-template-columns: minmax(0, 1fr) 72px; column-gap: 1.25rem; }
+  .Product_Media .Product_Main_Frame { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; }
+  .Product_Media .Product_Photo_Note { grid-column: 1; grid-row: 2; margin: 0; }
+  .Product_Media .Product_Thumbnails { grid-column: 2; grid-row: 1; }
+}
