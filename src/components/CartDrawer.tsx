@@ -69,8 +69,9 @@ export const CartDrawer: React.FC = () => {
     openWhatsAppOrder(message);
     setDatePickerOpen(false);
     setCartOpen(false);
-    clearCart();
-    showToast("Redirecting your order to Bake Me A Wish on WhatsApp (+91 77059 82880)!");
+    // Opening a chat does not send or confirm the order. Keep the basket so
+    // the customer can retry if WhatsApp is unavailable or they close the chat.
+    showToast("Finish sending your message in WhatsApp. Your cart is saved if you need to retry.");
   };
 
   return (
@@ -198,6 +199,20 @@ export const CartDrawer: React.FC = () => {
             )}
           </div>
 
+          {cart.length > 0 && (
+            <div className="Cart_Clear_Row">
+              <button
+                type="button"
+                className="Cart_Clear_Btn"
+                onClick={() => {
+                  if (window.confirm("Clear all items from your cart?")) clearCart();
+                }}
+              >
+                Clear cart
+              </button>
+            </div>
+          )}
+
           <div
             className="Form_Button Cart_Checkout_Button_Container Relative_To_Mouse"
             onMouseEnter={updateRelativeMouse}
@@ -244,6 +259,10 @@ export const CartDrawer: React.FC = () => {
             All Bake Me A Wish treats are baked 100% eggless to order (48-hour advance notice). 50%
             advance at booking &amp; 50% at pickup; delivery at actuals.
           </p>
+          <p className="Cart_WhatsApp_Help">
+            Send your enquiry in WhatsApp; we’ll confirm availability and booking there. If you selected a cake reference
+            photo, attach it in the chat. Your cart stays saved until you remove or clear its items.
+          </p>
 
           <form
             onSubmit={handleCheckoutSubmit}
@@ -286,7 +305,7 @@ export const CartDrawer: React.FC = () => {
               onMouseLeave={updateRelativeMouse}
             >
               <button type="submit" className="Cart_Checkout_Button">
-                Send Order on WhatsApp
+                Continue in WhatsApp
                 <span className="Button_SeparatorDot" />
                 <span>₹{cartTotal.toLocaleString("en-IN")}</span>
               </button>
