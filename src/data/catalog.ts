@@ -437,7 +437,7 @@ export const COOKIES: Product[] = [
     ],
     description:
       "Melt-in-your-mouth traditional Indian shortbread cookies infused with green cardamom and roasted nuts.",
-    allergyNote: "100% Eggless • Contains dairy & wheat",
+    allergyNote: "100% Eggless • Contains dairy, wheat & pistachios",
     pickupNote: "48 hours advance order • 50% booking advance",
     variants: [
       { id: "Half kg", label: "Half kg", price: 600, available: true },
@@ -509,7 +509,7 @@ export const COOKIES: Product[] = [
     ],
     description:
       "Nostalgic fruit-and-cashew shortbread biscuits crisp at the edges with delicate cardamom warmth.",
-    allergyNote: "100% Eggless • Contains cashews & dairy",
+    allergyNote: "100% Eggless • Contains cashews, dairy & wheat",
     pickupNote: "48 hours advance order • 50% booking advance",
     variants: [
       { id: "Half kg", label: "Half kg", price: 650, available: true },

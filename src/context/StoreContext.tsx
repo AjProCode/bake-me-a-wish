@@ -1,6 +1,9 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { ALL_PRODUCTS, Product } from "../data/catalog";
 import { refreshCatalogPhotos } from "../data/photoMigration";
+import { refreshCatalogAllergens } from "../data/allergenMigration";
+
+const refreshPublishedCatalog = (products: Product[]) => refreshCatalogAllergens(refreshCatalogPhotos(products));
 
 export interface CartItem {
   key: string;
@@ -54,7 +57,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       const saved = localStorage.getItem("bm_products_v1");
-      return saved ? refreshCatalogPhotos(JSON.parse(saved)) : ALL_PRODUCTS;
+      return saved ? refreshPublishedCatalog(JSON.parse(saved)) : ALL_PRODUCTS;
     } catch {
       return ALL_PRODUCTS;
     }
@@ -89,7 +92,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem("bm_cart_v2");
-      return saved ? (JSON.parse(saved) as CartItem[]).map((item) => ({ ...item, product: refreshCatalogPhotos([item.product])[0] })) : [];
+      return saved ? (JSON.parse(saved) as CartItem[]).map((item) => ({ ...item, product: refreshPublishedCatalog([item.product])[0] })) : [];
     } catch {
       return [];
     }
