@@ -158,12 +158,12 @@
     },
     {
       "slug": "pistachio-dark-chocolate-tea-cake",
-      "path": "/images/examples/pistachio-dark-chocolate-tea-cake.webp",
-      "source": "https://www.pexels.com/photo/slices-of-pastry-cake-on-white-surface-5594506/",
-      "author": "Leeloo The First",
+      "path": "/images/examples/pistachio-dark-chocolate-tea-loaf.webp",
+      "source": "https://www.pexels.com/photo/black-dslr-camera-near-the-chocolate-cake-8600894/",
+      "author": "Nur Bazen Ben",
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/",
-      "description": "Chocolate cake slices with pistachios",
+      "description": "Dark chocolate loaf with chocolate pieces; cropped out camera and kept the actual loaf",
       "attributionRequired": false,
       "usage": "Illustrative presentation, not a verified product photo",
       "verifiedOn": "2026-12-31"
@@ -188,6 +188,18 @@
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/",
       "description": "Golden vanilla cupcakes with pink frosting",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "three-citrus-tea-cake",
+      "path": "/images/examples/three-citrus-tea-loaf.webp",
+      "source": "https://www.pexels.com/photo/close-up-photograph-of-slices-of-bread-8876154/",
+      "author": "Jaxie Jia",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Whole sliced rectangular citrus loaf with pale glaze and candied lemon",
       "attributionRequired": false,
       "usage": "Illustrative presentation, not a verified product photo",
       "verifiedOn": "2026-12-31"
@@ -322,5 +334,19 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
-  }
+  },
+  "retiredPhotoSelections": [
+    {
+      "slug": "pistachio-dark-chocolate-tea-cake",
+      "path": "/images/examples/pistachio-dark-chocolate-tea-cake.webp",
+      "source": "https://www.pexels.com/photo/slices-of-pastry-cake-on-white-surface-5594506/",
+      "author": "Leeloo The First",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Chocolate cake slices with pistachios",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    }
+  ]
 }

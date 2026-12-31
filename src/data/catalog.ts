@@ -282,8 +282,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/examples/pistachio-dark-chocolate-tea-cake.webp"],
-    imageNote: "Example presentation of chocolate-pistachio cake; our tea loaf and finish may differ.",
+    images: ["/images/examples/pistachio-dark-chocolate-tea-loaf.webp"],
+    imageNote: "Example presentation of a dark chocolate loaf; our roasted-pistachio and ganache finish may differ.",
     ingredients: [
       { label: "Dark Chocolate", top: "25%", left: "26%", rotation: "-16deg" },
       { label: "Pistachio", top: "28%", left: "74%", rotation: "15deg" },
@@ -306,8 +306,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/images/bmw/citrus-tea-cake-example.webp"],
-    imageNote: "Citrus-glazed tea cake example from our bakery; exact flavour may vary.",
+    images: ["/images/examples/three-citrus-tea-loaf.webp"],
+    imageNote: "Example presentation of a glazed citrus loaf; our three-citrus finish may vary.",
     ingredients: [
       { label: "Orange & Lemon", top: "25%", left: "27%", rotation: "-14deg" },
       { label: "Candied Citrus", top: "28%", left: "73%", rotation: "18deg" },

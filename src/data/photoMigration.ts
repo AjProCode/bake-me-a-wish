@@ -155,6 +155,8 @@ const oldPhotos: Record<string, string[]> = {
 
 // Exact previous public photo sets for the owner-selected image refresh.
 const lastPublishedPhotos: Record<string, Pick<Product, "images" | "imageNote">> = {
+  "pistachio-dark-chocolate-tea-cake": { images: ["/images/examples/pistachio-dark-chocolate-tea-cake.webp"], imageNote: "Example presentation of chocolate-pistachio cake; our tea loaf and finish may differ." },
+  "three-citrus-tea-cake": { images: ["/images/bmw/citrus-tea-cake-example.webp"], imageNote: "Citrus-glazed tea cake example from our bakery; exact flavour may vary." },
   "pineapple-cake": { images: ["/images/bmw/cake_white_pearl.jpg"], imageNote: "Example design; flavour and decoration may vary." },
   "belgian-chocolate-truffle-cake": { images: ["/images/bmw/cake_ganache_ferrero.jpg", "/images/bmw/chocolate-celebration-cake.webp"], imageNote: "Example design; flavour and decoration may vary." },
   "choco-mocha-cake": { images: ["/images/bmw/chocolate-drip-cake.webp"], imageNote: "Example design; flavour and decoration may vary." },

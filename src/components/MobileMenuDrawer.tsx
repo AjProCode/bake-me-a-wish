@@ -7,7 +7,7 @@ export const MobileMenuDrawer: React.FC = () => {
   const close = () => setMobileMenuOpen(false);
 
   return (
-    <div className={`Menu_Drawer ${mobileMenuOpen ? "open" : ""}`} aria-hidden={!mobileMenuOpen}>
+    <div className={`Menu_Drawer ${mobileMenuOpen ? "open" : ""}`} aria-hidden={!mobileMenuOpen} role="dialog" aria-modal={mobileMenuOpen || undefined} aria-label="Navigation menu">
       <div className="Drawer_Top Flex">
         <Link to="/" className="Logo Flex" onClick={close} style={{ gap: "0.75rem" }}>
           <img src="/assets/logo.png" alt="Bake Me A Wish" className="Site_Logo_Badge" />
@@ -28,6 +28,11 @@ export const MobileMenuDrawer: React.FC = () => {
 
       <div className="Menu_Drawer_Content">
         <ul className="Menu_Drawer_Links">
+          <li>
+            <Link to="/menu" className="Menu_Drawer_Link" onClick={close}>
+              All products
+            </Link>
+          </li>
           <li>
             <Link to="/collections/cookies" className="Menu_Drawer_Link" onClick={close}>
               Cookies

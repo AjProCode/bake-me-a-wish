@@ -7,6 +7,8 @@ export const Header: React.FC = () => {
   const {
     cartCount,
     setCartOpen,
+    cartOpen,
+    mobileMenuOpen,
     searchOpen,
     setSearchOpen,
     setMobileMenuOpen,
@@ -107,6 +109,7 @@ export const Header: React.FC = () => {
               className="menu_icon"
               data-action="open-cart"
               aria-label="Open cart"
+              aria-expanded={cartOpen}
               onClick={() => setCartOpen(true)}
             >
               <svg
@@ -128,6 +131,7 @@ export const Header: React.FC = () => {
               className="menu_icon"
               data-action="toggle-search"
               aria-label="Toggle search"
+              aria-expanded={searchOpen}
               onClick={() => setSearchOpen(!searchOpen)}
             >
               <svg
@@ -155,6 +159,7 @@ export const Header: React.FC = () => {
               className="menu_icon burger"
               data-action="open-side-menu"
               aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(true)}
             >
               <svg viewBox="0 0 24 24" className="Icon" fill="none">
