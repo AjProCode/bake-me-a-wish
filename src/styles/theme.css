@@ -2929,3 +2929,17 @@ header.FilledSearch:before {
 .Skip_Link { position: fixed; top: .5rem; left: .5rem; padding: .8rem 1rem; background: #fff; color: #4d4d4f; transform: translateY(-150%); z-index: 30000; border: 2px solid #4d4d4f; border-radius: .4rem; }
 .Skip_Link:focus { transform: translateY(0); }
 @media (max-width: 768px) { .Hero_Wrapper { height: 75svh; } }
+
+.Stock_Photo_Credit { font-size: .72rem; line-height: 1.35; color: var(--blue); margin: .3rem 0; overflow-wrap: anywhere; }
+.Stock_Photo_Credit a { text-decoration: underline; }
+
+
+/* Keep the mobile homepage a short edit; the complete menu has its own page. */
+.Mobile_All_Products_Action { display: none; }
+@media (max-width: 768px) {
+  .Collection_Display_Section { flex-direction: column; min-height: 0; }
+  .Mobile_All_Products_Action { display: flex; width: 100%; justify-content: center; margin-top: 2rem; }
+  .Mobile_All_Products_Button { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; width: 100%; max-width: 25rem; padding: 1rem 1.5rem; border-radius: 999px; color: var(--white); background: var(--red); border: 2px solid var(--red); font-family: var(--title-font); text-transform: uppercase; font-size: 1.25rem; text-align: center; }
+  .Mobile_All_Products_Button:hover, .Mobile_All_Products_Button:focus-visible { color: var(--red); background: var(--white); }
+  .Collections_Browser_Section { display: none; }
+}

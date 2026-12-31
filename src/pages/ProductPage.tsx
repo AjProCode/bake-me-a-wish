@@ -4,6 +4,7 @@ import { ALL_PRODUCTS, Product } from "../data/catalog";
 import { useStore } from "../context/StoreContext";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { ProductCard } from "../components/ProductCard";
+import { StockPhotoCredit } from "../components/StockPhotoCredit";
 import { spawnCrumbsFromElement } from "../utils/crumbsCanvas";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 import { SeoMetadata, SITE_URL } from "../components/SeoMetadata";
@@ -195,6 +196,7 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
               <span className="Product_Photo_Note">{product.imageNote}</span>
             )}
           </div>
+          <StockPhotoCredit slug={product.slug} image={product.images[activeImgIdx] || product.images[0]} />
 
           {product.images.length > 1 && (
             <div className="Product_Thumbnails">

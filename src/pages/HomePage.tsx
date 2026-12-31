@@ -246,6 +246,11 @@ export const HomePage: React.FC = () => {
             </div>
           ))}
         </div>
+        <div className="Mobile_All_Products_Action">
+          <Link to="/menu" className="Mobile_All_Products_Button">
+            View all products <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </section>
 
       {/* 4. ARCHES DISPLAY GALLERY */}
