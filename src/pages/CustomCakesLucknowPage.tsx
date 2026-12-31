@@ -7,6 +7,9 @@ import { MAPS_URL } from "../data/localBusiness";
 
 const cakes = CAKES.filter(p => p.subcategory === "Celebration Cakes");
 const designs = [
+  { src: "/images/bmw/mba-reunion-chocolate-cake.webp", text: "20-year MBA reunion chocolate cake with figs and orange" },
+  { src: "/images/bmw/belgian-chocolate-orange-cake.webp", text: "Belgian chocolate-orange cake with dried orange and cinnamon" },
+  { src: "/images/bmw/calendar-choco-mocha-birthday-cake.webp", text: "Choco mocha calendar birthday cake with ribbon bows and roses" },
   { src: "/images/bmw/floral-celebration-cake.webp", text: "Hand-piped peach roses and sage leaves" },
   { src: "/images/bmw/strawberry-birthday-cake.webp", text: "Strawberry-topped ‘aging like fine wine’ birthday cake" },
   { src: "/images/bmw/quirky-fortieth-birthday-cake.webp", text: "Cheeky forty-and-fabulous milestone cake" },
