@@ -73,6 +73,62 @@ export const stockPhotos: Record<string, StockPhoto> = {
     "source": "https://commons.wikimedia.org/wiki/File:A_serving_of_tiramisu_dusted_with_cacao.jpg",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "pistachio-dark-chocolate-tea-cake": {
+    "path": "/images/stock/chocolate-pistachio-tea-cake-example.webp",
+    "note": "Chocolate cake slices with pistachios; our loaf and finish may differ.",
+    "author": "Leeloo The First",
+    "source": "https://www.pexels.com/photo/slices-of-pastry-cake-on-white-surface-5594506/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/"
+  },
+  "coffee-caramel-tea-cake": {
+    "path": "/images/stock/coffee-loaf-cake-example.webp",
+    "note": "Coffee loaf cake reference; our salted-caramel finish may differ.",
+    "author": "Andy Li",
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee_Latte_Loaf_-_Trading_Post_Coffee_Roasters_2026-06-19.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "karachi-biscuits": {
+    "path": "/images/stock/karachi-fruit-biscuits-example.webp",
+    "note": "Karachi-style fruit biscuits reference; our handmade biscuits may look different.",
+    "author": "Randhirreddy",
+    "source": "https://commons.wikimedia.org/wiki/File:Karachi_fruit_biscuits_2013-12-03_12-20.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "snickers-cupcakes": {
+    "path": "/images/stock/chocolate-caramel-cupcakes-example.webp",
+    "note": "Chocolate-caramel cupcake reference; our peanut and ganache finish may differ.",
+    "author": "Ruth Hartnup",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_caramel_cupcakes_(22065043191).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "biscoff-cupcakes": {
+    "path": "/images/stock/caramel-cupcakes-example.webp",
+    "note": "Caramel cupcake reference; our Biscoff cookie-butter frosting is not pictured.",
+    "author": "Yulia Khlebnikova",
+    "source": "https://unsplash.com/photos/three-cupcakes-on-white-surface-3-JVAA7wNOE",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  "biscoff-tres-leches": {
+    "path": "/images/stock/tres-leches-serving-example.webp",
+    "note": "Tres leches serving reference; our Biscoff finish and 200g tub are not pictured.",
+    "author": "Nano Erdozain",
+    "source": "https://www.pexels.com/photo/delicious-slice-of-tres-leches-cake-32590852/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/"
+  },
+  "mocha-tres-leches": {
+    "path": "/images/stock/chocolate-tres-leches-example.webp",
+    "note": "Chocolate tres leches serving reference; our mocha finish and 200g tub may look different.",
+    "author": "Sannidhishetty",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Tres_Leches_Cake.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 };
 

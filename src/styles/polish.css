@@ -100,10 +100,8 @@
 .Product_Item_Submit_Container:hover .Product_Item_Submit { transform: scale(.97); }
 .Product_Item_Ingredient { background-color: #fae7dc; color: #382821; font-size: .75rem; letter-spacing: .025em; }
 .Product_Photo_Note {
-  left: .65rem; right: .65rem; bottom: .65rem;
-  border-radius: .5rem; background: rgba(255, 248, 239, .94);
-  color: var(--bmw-copper); font-size: .7rem;
-  box-shadow: 0 2px 10px #38282110; padding: .45rem .65rem;
+  color: var(--bmw-copper); font-size: .75rem;
+  background: transparent; box-shadow: none; padding: 0;
 }
 .Product_Photo_Pending > img { object-fit: contain; background: #f5eae1; }
 .Pending_Product_Title {

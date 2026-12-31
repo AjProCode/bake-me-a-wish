@@ -43,7 +43,7 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 600,
     priceLabel: "₹600 / ₹1,100",
-    images: ["/images/bmw/cake_white_pearl.jpg"],
+    images: ["/images/bmw/cake_strawberry_wine.jpg"],
     imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Fresh Pineapple", top: "26%", left: "26%", rotation: "-12deg" },
@@ -138,7 +138,7 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 850,
     priceLabel: "₹850 / ₹1,500",
-    images: ["/images/bmw/cake_ganache_ferrero.jpg", "/images/bmw/chocolate-celebration-cake.webp"],
+    images: ["/images/bmw/chocolate-celebration-cake.webp", "/images/bmw/cake_ganache_ferrero.jpg"],
     imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Belgian Couverture", top: "26%", left: "28%", rotation: "-14deg" },
@@ -187,8 +187,7 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 700,
     priceLabel: "₹700 / ₹1,300",
-    images: ["/images/bmw/chocolate-drip-cake.webp"],
-    imageNote: "Example design; flavour and decoration may vary.",
+    images: ["/images/bmw/calendar-choco-mocha-birthday-cake.webp"],
     ingredients: [
       { label: "Espresso Roast", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Dark Chocolate", top: "29%", left: "72%", rotation: "18deg" },
@@ -235,7 +234,7 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 850,
     priceLabel: "₹850 / ₹1,500",
-    images: ["/images/bmw/cake_strawberry_wine.jpg"],
+    images: ["/images/bmw/floral-celebration-cake.webp"],
     imageNote: "Example design; flavour and decoration may vary.",
     ingredients: [
       { label: "Pistachio", top: "26%", left: "26%", rotation: "-14deg" },
@@ -283,8 +282,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/chocolate-pistachio-tea-cake-example.webp"],
+    imageNote: "Chocolate cake slices with pistachios; our loaf and finish may differ.",
     ingredients: [
       { label: "Dark Chocolate", top: "25%", left: "26%", rotation: "-16deg" },
       { label: "Pistachio", top: "28%", left: "74%", rotation: "15deg" },
@@ -355,8 +354,8 @@ export const CAKES: Product[] = [
     weight: "100% Eggless",
     price: 800,
     priceLabel: "₹800 / ₹1,500",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/coffee-loaf-cake-example.webp"],
+    imageNote: "Coffee loaf cake reference; our salted-caramel finish may differ.",
     ingredients: [
       { label: "Roasted Coffee", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Golden Caramel", top: "29%", left: "73%", rotation: "16deg" },
@@ -501,8 +500,8 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 650,
     priceLabel: "₹650 / ₹1,200",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/karachi-fruit-biscuits-example.webp"],
+    imageNote: "Karachi-style fruit biscuits reference; our handmade biscuits may look different.",
     ingredients: [
       { label: "Cashews", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Tutti Frutti", top: "27%", left: "73%", rotation: "15deg" },
@@ -682,8 +681,8 @@ export const TREATS: Product[] = [
     price: 100,
     priceLabel: "₹100 each (Min 4)",
     minQty: 4,
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/chocolate-caramel-cupcakes-example.webp"],
+    imageNote: "Chocolate-caramel cupcake reference; our peanut and ganache finish may differ.",
     ingredients: [
       { label: "Roasted Peanuts", top: "25%", left: "26%", rotation: "-15deg" },
       { label: "Caramel Drip", top: "28%", left: "73%", rotation: "16deg" },
@@ -703,8 +702,8 @@ export const TREATS: Product[] = [
     price: 100,
     priceLabel: "₹100 each (Min 4)",
     minQty: 4,
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/caramel-cupcakes-example.webp"],
+    imageNote: "Caramel cupcake reference; our Biscoff cookie-butter frosting is not pictured.",
     ingredients: [
       { label: "Lotus Biscoff", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Cookie Butter", top: "28%", left: "73%", rotation: "15deg" },
@@ -826,8 +825,8 @@ export const TREATS: Product[] = [
     weight: "Individual size",
     price: 400,
     priceLabel: "₹400",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/tres-leches-serving-example.webp"],
+    imageNote: "Tres leches serving reference; our Biscoff finish and 200g tub are not pictured.",
     ingredients: [
       { label: "Biscoff Milk Soak", top: "25%", left: "28%", rotation: "-12deg" },
       { label: "Speculoos Crumble", top: "28%", left: "73%", rotation: "16deg" },
@@ -846,8 +845,8 @@ export const TREATS: Product[] = [
     weight: "Individual size",
     price: 350,
     priceLabel: "₹350",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/chocolate-tres-leches-example.webp"],
+    imageNote: "Chocolate tres leches serving reference; our mocha finish and 200g tub may look different.",
     ingredients: [
       { label: "Espresso Milk", top: "25%", left: "26%", rotation: "-14deg" },
       { label: "Cocoa Cream", top: "28%", left: "73%", rotation: "15deg" },

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
+import { imageNoteText } from "./StockPhotoCredit";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 
 export const SearchPopup: React.FC = () => {
@@ -78,12 +79,15 @@ export const SearchPopup: React.FC = () => {
                     className="Search_Live_Item"
                     onClick={() => setSearchOpen(false)}
                   >
-                    <img src={item.images[0]} alt={item.title} />
+                    <img src={item.images[0]} alt={imageNoteText(item.imageNote) || item.title} />
                     <div>
                       <div className="Search_Live_Title">{item.title}</div>
                       <span className="Search_Live_Price">
                         {item.priceLabel || `₹${item.price}`}
                       </span>
+                      {item.imageNote && !item.images[0]?.includes("photo-coming-soon") && (
+                        <small className="Search_Live_Photo_Note">Reference photo</small>
+                      )}
                     </div>
                   </Link>
                 ))

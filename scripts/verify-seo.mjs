@@ -68,9 +68,16 @@ for (const path of paths) {
     assert.equal(schema.offers.url, site + path);
     assert.equal(schema.offers.priceCurrency, "INR");
     assert.ok(schema.name && schema.description);
+    const mainPhoto = html.match(/class="Product_Main_Frame "[^>]*><img[^>]+src="([^"]+)"/);
+    assert.ok(mainPhoto, `No product photo rendered at ${path}`);
+    assert.ok(!mainPhoto[1].includes("photo-coming-soon"), `Missing product photo at ${path}`);
+    await access(new URL(mainPhoto[1].slice(1), dist));
+    assert.ok(!html.includes('<span class="Product_Photo_Note">'), `Photo note should not cover imagery at ${path}`);
+    assert.ok(!html.includes("Stock photo:"), `Old stock badge visible at ${path}`);
+
     if (html.includes('class="Product_Main_Frame "') && html.match(/class="Product_Main_Frame "[^>]*><img[^>]+src="\/images\/stock\//)) {
       assert.equal(schema.image, undefined, "Illustrative stock must not be in Product schema");
-      assert.ok(html.includes("Stock_Photo_Credit") && html.includes("Stock photo:"), "Missing stock disclosure or attribution");
+      assert.ok(html.includes("Stock_Photo_Credit") && html.includes("Photo credits") && /reference/i.test(html), "Missing stock disclosure or attribution");
     }
     if (schema.image) {
       assert.ok(schema.image.length);

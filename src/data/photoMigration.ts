@@ -154,6 +154,14 @@ const oldPhotos: Record<string, string[]> = {
   ]
 };
 
+// Exact previous public photo sets for the owner-selected image refresh.
+const lastPublishedPhotos: Record<string, Pick<Product, "images" | "imageNote">> = {
+  "pineapple-cake": { images: ["/images/bmw/cake_white_pearl.jpg"], imageNote: "Example design; flavour and decoration may vary." },
+  "belgian-chocolate-truffle-cake": { images: ["/images/bmw/cake_ganache_ferrero.jpg", "/images/bmw/chocolate-celebration-cake.webp"], imageNote: "Example design; flavour and decoration may vary." },
+  "choco-mocha-cake": { images: ["/images/bmw/chocolate-drip-cake.webp"], imageNote: "Example design; flavour and decoration may vary." },
+  "pistachio-rose-celebration-cake": { images: ["/images/bmw/cake_strawberry_wine.jpg"], imageNote: "Example design; flavour and decoration may vary." },
+};
+
 export function refreshCatalogPhotos(products: Product[]): Product[] {
   const published = new Map(ALL_PRODUCTS.map((product) => [product.slug, product]));
   return products.map((product) => {
@@ -168,7 +176,10 @@ export function refreshCatalogPhotos(products: Product[]): Product[] {
       current.images[0] !== "/assets/product-photo-coming-soon.svg";
     const stock = getStockPhoto(product.slug, product.images[0]);
     const isPublishedStock = product.images.length === 1 && stock && product.imageNote === stock.note;
-    if (!isPublishedPlaceholder && !isPublishedStock && (!previous || JSON.stringify(product.images) !== JSON.stringify(previous))) return product;
+    const lastPublished = lastPublishedPhotos[product.slug];
+    const isLastPublished = lastPublished && product.imageNote === lastPublished.imageNote &&
+      JSON.stringify(product.images) === JSON.stringify(lastPublished.images);
+    if (!isPublishedPlaceholder && !isPublishedStock && !isLastPublished && (!previous || JSON.stringify(product.images) !== JSON.stringify(previous))) return product;
     return { ...product, images: current.images, imageNote: current.imageNote };
   });
 }
