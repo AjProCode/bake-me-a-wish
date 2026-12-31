@@ -477,8 +477,8 @@ export const COOKIES: Product[] = [
     weight: "100% Eggless",
     price: 650,
     priceLabel: "₹650 / ₹1,200",
-    images: ["/assets/product-photo-coming-soon.svg"],
-    imageNote: "Product photo coming soon.",
+    images: ["/images/stock/nutty-mocha-cookies.webp"],
+    imageNote: "Stock photo: chocolate nut cookie example. Actual appearance may vary.",
     ingredients: [
       { label: "Roasted Nuts", top: "26%", left: "26%", rotation: "-14deg" },
       { label: "Espresso & Cocoa", top: "28%", left: "73%", rotation: "16deg" },
