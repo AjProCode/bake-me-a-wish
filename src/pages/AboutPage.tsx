@@ -42,7 +42,7 @@ export const AboutPage: React.FC = () => {
           {ABOUT_TIMELINE.map((item, idx) => (
             <div key={`tl-${idx}`} className="Timeline_Element Cool_Anim Fade">
               <div className="Timeline_Image Fluid">
-                <img src={item.image} alt={item.title} className="Parallax_Image" />
+                <img src={item.image} alt={item.imageAlt ?? item.title} className="Parallax_Image" />
               </div>
 
               <div className="Timeline_Content">
