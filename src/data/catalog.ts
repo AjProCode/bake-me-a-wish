@@ -958,9 +958,9 @@ export const ABOUT_TIMELINE = [
   },
   {
     title: "The Bakery & Hands-On Academy",
-    // Student work, verified against the bakery's June 16, 2022 Instagram post.
-    image: "/images/bmw/academy-student-flower-cake.webp",
-    imageAlt: "Student-decorated cake with handcrafted red flowers at Bake Me A Wish's Lucknow academy",
+    // Bakery's Belgian chocolate-orange cake, selected by the owner.
+    image: "/images/bmw/belgian-chocolate-orange-cake.webp",
+    imageAlt: "Belgian chocolate-orange cake decorated with dried orange slices and cinnamon by Bake Me A Wish, Lucknow",
     icon: "/assets/cake.svg",
     body: "Rated 4.7 stars across 93+ Google reviews, we also share the joy of baking through hands-on workshops at our Lucknow studio — while baking every custom order fresh with a 48-hour advance booking.",
   },
