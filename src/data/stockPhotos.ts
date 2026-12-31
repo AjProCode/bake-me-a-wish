@@ -2,6 +2,14 @@
 // Keep published entries for returning-browser migration even when a genuine photo replaces them.
 type StockPhoto = { path: string; note: string; author: string; source: string; license: string; licenseUrl: string };
 export const stockPhotos: Record<string, StockPhoto> = {
+  "nutty-mocha-cookies": {
+    "path": "/images/stock/nutty-mocha-cookies.webp",
+    "note": "Stock photo: chocolate nut cookie example. Actual appearance may vary.",
+    "author": "J Doll",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Walnut_Cookies_(140490681).jpeg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
   "coconut-cookies": {
     "path": "/images/stock/coconut-cookies.webp",
     "note": "Stock photo: coconut cookies. Actual appearance may vary.",
