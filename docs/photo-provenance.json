@@ -1,0 +1,326 @@
+{
+  "activeExamples": [
+    {
+      "slug": "biscoff-cupcakes",
+      "path": "/images/examples/biscoff-cupcakes.webp",
+      "source": "https://unsplash.com/photos/three-cupcakes-on-white-surface-3-JVAA7wNOE",
+      "author": "Yulia Khlebnikova",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "description": "Chocolate cupcakes with caramel drizzle",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "biscoff-tres-leches",
+      "path": "/images/examples/biscoff-tres-leches.webp",
+      "source": "https://www.pexels.com/photo/delicious-caramel-cream-dessert-in-plastic-cup-29625646/",
+      "author": "Vietrov",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Layered caramel cream dessert in an individual cup",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "citrus-bloom-cupcakes",
+      "path": "/images/examples/citrus-bloom-cupcakes.webp",
+      "source": "https://www.pexels.com/photo/close-up-shot-of-delicious-cupcakes-7552451/",
+      "author": "Hanna Pad",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Citrus cupcakes with decorative icing",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "classic-tiramisu",
+      "path": "/images/examples/classic-tiramisu.webp",
+      "source": "https://www.pexels.com/photo/a-piece-of-cake-on-saucer-6403383/",
+      "author": "Manu Madu",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Plated layered tiramisu slice dusted with cocoa",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "classic-vanilla-tres-leches",
+      "path": "/images/examples/classic-vanilla-tres-leches.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:TresLechesCake.jpg",
+      "author": "Lorelei Norman; colour adjustment by Totovicent",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "description": "Tres leches slice with cream",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "coconut-cookies",
+      "path": "/images/examples/coconut-cookies.webp",
+      "source": "https://www.pexels.com/photo/stack-of-delicious-coconut-cookies-close-up-39369906/",
+      "author": "Swarup Sarkar",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Stack of golden coconut cookies",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "coffee-caramel-tea-cake",
+      "path": "/images/examples/coffee-caramel-tea-cake.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Coffee_Latte_Loaf_-_Trading_Post_Coffee_Roasters_2026-06-19.jpg",
+      "author": "Andy Li",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "description": "Coffee latte loaf on plate",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "dark-chocolate-brownies",
+      "path": "/images/examples/dark-chocolate-brownies.webp",
+      "source": "https://www.pexels.com/photo/close-up-shot-of-chocolate-brownies-14576525/",
+      "author": "Bethany Hicks",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Dark chocolate brownie squares",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "karachi-biscuits",
+      "path": "/images/examples/karachi-biscuits.webp",
+      "source": "https://www.pexels.com/photo/still-life-with-a-stack-of-biscuits-14757515/",
+      "author": "ALOK DAS",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Golden fruit shortbread biscuits on a slate board",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "layered-exotic-brownies",
+      "path": "/images/examples/layered-exotic-brownies.webp",
+      "source": "https://www.pexels.com/photo/close-up-photo-of-chocolate-brownies-with-caramel-7716556/",
+      "author": "Morgan Victoria",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Layered caramel chocolate brownies",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "lemon-blueberry-cupcakes",
+      "path": "/images/examples/lemon-blueberry-cupcakes.webp",
+      "source": "https://www.pexels.com/photo/a-cupcake-with-a-blueberry-on-top-8250849/",
+      "author": "Julia Filirovska",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Cream-frosted blueberry cupcakes",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "mocha-tres-leches",
+      "path": "/images/examples/mocha-tres-leches.webp",
+      "source": "https://www.pexels.com/photo/delicious-slice-of-tres-leches-cake-32590852/",
+      "author": "Nano Erdozain",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Tres leches slice with cinnamon and chocolate sprinkles",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "nutty-mocha-cookies",
+      "path": "/images/examples/nutty-mocha-cookies.webp",
+      "source": "https://www.pexels.com/photo/close-up-of-chocolate-cookies-5847015/",
+      "author": "ROMAN ODINTSOV",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Chocolate cookies with chopped nuts",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "pistachio-dark-chocolate-tea-cake",
+      "path": "/images/examples/pistachio-dark-chocolate-tea-cake.webp",
+      "source": "https://www.pexels.com/photo/slices-of-pastry-cake-on-white-surface-5594506/",
+      "author": "Leeloo The First",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Chocolate cake slices with pistachios",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "snickers-cupcakes",
+      "path": "/images/examples/snickers-cupcakes.webp",
+      "source": "https://www.pexels.com/photo/shallow-focus-photography-of-chocolate-cupcakes-1028714/",
+      "author": "Acharaporn Kamornboonyarush",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Chocolate cupcake with cream and chocolate chunks",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    },
+    {
+      "slug": "vanilla-cupcakes",
+      "path": "/images/examples/vanilla-cupcakes.webp",
+      "source": "https://www.pexels.com/photo/close-up-of-a-cupcake-with-frosting-8478140/",
+      "author": "Los Muertos Crew",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "description": "Golden vanilla cupcakes with pink frosting",
+      "attributionRequired": false,
+      "usage": "Illustrative presentation, not a verified product photo",
+      "verifiedOn": "2026-12-31"
+    }
+  ],
+  "retiredExamples": {
+    "nutty-mocha-cookies": {
+      "path": "/images/stock/nutty-mocha-cookies.webp",
+      "note": "Stock photo: chocolate nut cookie example. Actual appearance may vary.",
+      "author": "J Doll",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Walnut_Cookies_(140490681).jpeg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "coconut-cookies": {
+      "path": "/images/stock/coconut-cookies.webp",
+      "note": "Stock photo: coconut cookies. Actual appearance may vary.",
+      "author": "Cloud2225",
+      "source": "https://commons.wikimedia.org/wiki/File:Coconut_biscuits_made_at_home.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "dark-chocolate-brownies": {
+      "path": "/images/stock/dark-chocolate-brownies.webp",
+      "note": "Stock photo: chocolate brownies. Actual appearance may vary.",
+      "author": "Steph Laing; colour adjustment by Hohum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brownies_stacked_on_a_plate.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "layered-exotic-brownies": {
+      "path": "/images/stock/layered-exotic-brownies.webp",
+      "note": "Stock photo: decorated brownie example; layers vary. Actual appearance may vary.",
+      "author": "Cloud2225",
+      "source": "https://commons.wikimedia.org/wiki/File:Dark_chocolate_walnut_brownie_with_choco_chips.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "vanilla-cupcakes": {
+      "path": "/images/stock/vanilla-cupcakes.webp",
+      "note": "Stock photo: vanilla cupcake example. Actual appearance may vary.",
+      "author": "Sarah Howells",
+      "source": "https://commons.wikimedia.org/wiki/File:Gallery_1.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "lemon-blueberry-cupcakes": {
+      "path": "/images/stock/lemon-blueberry-cupcakes.webp",
+      "note": "Stock photo: lemon blueberry cupcake example. Actual appearance may vary.",
+      "author": "Janet Hudson",
+      "source": "https://commons.wikimedia.org/wiki/File:Blueberried_Lemon_Poppyseed.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "citrus-bloom-cupcakes": {
+      "path": "/images/stock/citrus-bloom-cupcakes.webp",
+      "note": "Stock photo: citrus cupcake example. Actual appearance may vary.",
+      "author": "Kristin Ausk",
+      "source": "https://commons.wikimedia.org/wiki/File:Organic_vanilla_lemon_cupcake_topped_with_organic_lemon_buttercream.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "classic-vanilla-tres-leches": {
+      "path": "/images/stock/classic-vanilla-tres-leches.webp",
+      "note": "Stock photo: tres leches example; serve size varies. Actual appearance may vary.",
+      "author": "Lorelei Norman; colour adjustment by Totovicent",
+      "source": "https://commons.wikimedia.org/wiki/File:TresLechesCake.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "classic-tiramisu": {
+      "path": "/images/stock/classic-tiramisu.webp",
+      "note": "Stock photo: tiramisu example. Actual appearance may vary.",
+      "author": "Hungry Dudes",
+      "source": "https://commons.wikimedia.org/wiki/File:A_serving_of_tiramisu_dusted_with_cacao.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "pistachio-dark-chocolate-tea-cake": {
+      "path": "/images/stock/chocolate-pistachio-tea-cake-example.webp",
+      "note": "Chocolate cake slices with pistachios; our loaf and finish may differ.",
+      "author": "Leeloo The First",
+      "source": "https://www.pexels.com/photo/slices-of-pastry-cake-on-white-surface-5594506/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    "coffee-caramel-tea-cake": {
+      "path": "/images/stock/coffee-loaf-cake-example.webp",
+      "note": "Coffee loaf cake reference; our salted-caramel finish may differ.",
+      "author": "Andy Li",
+      "source": "https://commons.wikimedia.org/wiki/File:Coffee_Latte_Loaf_-_Trading_Post_Coffee_Roasters_2026-06-19.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "karachi-biscuits": {
+      "path": "/images/stock/karachi-fruit-biscuits-example.webp",
+      "note": "Karachi-style fruit biscuits reference; our handmade biscuits may look different.",
+      "author": "Randhirreddy",
+      "source": "https://commons.wikimedia.org/wiki/File:Karachi_fruit_biscuits_2013-12-03_12-20.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "snickers-cupcakes": {
+      "path": "/images/stock/chocolate-caramel-cupcakes-example.webp",
+      "note": "Chocolate-caramel cupcake reference; our peanut and ganache finish may differ.",
+      "author": "Ruth Hartnup",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_caramel_cupcakes_(22065043191).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "biscoff-cupcakes": {
+      "path": "/images/stock/caramel-cupcakes-example.webp",
+      "note": "Caramel cupcake reference; our Biscoff cookie-butter frosting is not pictured.",
+      "author": "Yulia Khlebnikova",
+      "source": "https://unsplash.com/photos/three-cupcakes-on-white-surface-3-JVAA7wNOE",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "biscoff-tres-leches": {
+      "path": "/images/stock/tres-leches-serving-example.webp",
+      "note": "Tres leches serving reference; our Biscoff finish and 200g tub are not pictured.",
+      "author": "Nano Erdozain",
+      "source": "https://www.pexels.com/photo/delicious-slice-of-tres-leches-cake-32590852/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    },
+    "mocha-tres-leches": {
+      "path": "/images/stock/chocolate-tres-leches-example.webp",
+      "note": "Chocolate tres leches serving reference; our mocha finish and 200g tub may look different.",
+      "author": "Sannidhishetty",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Tres_Leches_Cake.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

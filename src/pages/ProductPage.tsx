@@ -4,7 +4,7 @@ import { ALL_PRODUCTS, Product } from "../data/catalog";
 import { useStore } from "../context/StoreContext";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { ProductCard } from "../components/ProductCard";
-import { StockPhotoCredit } from "../components/StockPhotoCredit";
+import { PhotoNote, imageNoteText } from "../components/PhotoNote";
 import { spawnCrumbsFromElement } from "../utils/crumbsCanvas";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 import { SeoMetadata, SITE_URL } from "../components/SeoMetadata";
@@ -187,16 +187,13 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
           <div className={`Product_Main_Frame ${product.images[0]?.includes("photo-coming-soon") ? "Product_Photo_Pending" : ""}`}>
             <img
               src={product.images[activeImgIdx] || product.images[0]}
-              alt={product.imageNote || product.title}
+              alt={imageNoteText(product.imageNote) || product.title}
               fetchPriority="high"
               decoding="async"
             />
             {product.images[0]?.includes("photo-coming-soon") && <span className="Pending_Product_Title" aria-hidden="true">{product.title}</span>}
-            {product.imageNote && !product.images[0]?.includes("photo-coming-soon") && (
-              <span className="Product_Photo_Note">{product.imageNote}</span>
-            )}
           </div>
-          <StockPhotoCredit slug={product.slug} image={product.images[activeImgIdx] || product.images[0]} />
+          <PhotoNote image={product.images[activeImgIdx] || product.images[0]} note={product.imageNote} />
 
           {product.images.length > 1 && (
             <div className="Product_Thumbnails">
