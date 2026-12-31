@@ -34,7 +34,8 @@ for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     assert.ok(images.some(image => image.endsWith("floral-celebration-cake.webp")), "New original design photographs missing from image sitemap");
     assert.ok(images.length >= 7, "Custom cake gallery image coverage incomplete");
   }
-  if (page.endsWith("/products/coconut-cookies")) assert.equal(images.length, 0, "Placeholder product should not have sitemap images");
+  assert.ok(images.every(image => !image.includes("/images/stock/")), "Stock must not enter the original-image sitemap");
+  if (page.endsWith("/products/coconut-cookies")) assert.equal(images.length, 0, "Illustrative product should not have sitemap images");
   if (page.endsWith("/products/nankhatai")) assert.ok(images.some(image => image.endsWith("nankhatai-ghee-shortbread.webp")), "Verified nankhatai photo missing");
   if (page.endsWith("/products/double-chocolate-muffins")) assert.ok(images.some(image => image.endsWith("double-chocolate-muffin.webp")), "Verified muffin photo missing");
   if (page.endsWith("/products/three-citrus-tea-cake")) assert.equal(images.length, 0, "Flavour example must not advertise exact product photography");
@@ -67,6 +68,10 @@ for (const path of paths) {
     assert.equal(schema.offers.url, site + path);
     assert.equal(schema.offers.priceCurrency, "INR");
     assert.ok(schema.name && schema.description);
+    if (html.includes('class="Product_Main_Frame "') && html.match(/class="Product_Main_Frame "[^>]*><img[^>]+src="\/images\/stock\//)) {
+      assert.equal(schema.image, undefined, "Illustrative stock must not be in Product schema");
+      assert.ok(html.includes("Stock_Photo_Credit") && html.includes("Stock photo:"), "Missing stock disclosure or attribution");
+    }
     if (schema.image) {
       assert.ok(schema.image.length);
       for (const photo of schema.image) await access(new URL(new URL(photo).pathname.slice(1), dist));

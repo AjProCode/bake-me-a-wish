@@ -120,7 +120,7 @@ export const CartDrawer: React.FC = () => {
                       className="Cart_Item_Image Fluid"
                       onClick={() => setCartOpen(false)}
                     >
-                      <img src={item.product.images[0]} alt={item.product.title} />
+                      <img src={item.product.images[0]} alt={item.product.imageNote || item.product.title} />
                     </Link>
 
                     <div className="Cart_Item_Infos">
@@ -132,6 +132,9 @@ export const CartDrawer: React.FC = () => {
                           {item.product.title}
                         </Link>
                       </h3>
+                      {item.product.images[0]?.startsWith("/images/stock/") && (
+                        <small className="Stock_Photo_Credit">Illustrative stock photo</small>
+                      )}
                       {item.variantLabel && (
                         <span className="Variant-Title">{item.variantLabel}</span>
                       )}

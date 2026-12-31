@@ -1,4 +1,5 @@
 import { ALL_PRODUCTS, Product } from "./catalog";
+import { getStockPhoto } from "./stockPhotos";
 
 // Only migrate image lists that exactly match the old published catalogue.
 // Locally edited photo lists and other product fields remain untouched.
@@ -165,7 +166,9 @@ export function refreshCatalogPhotos(products: Product[]): Product[] {
       product.images[0] === "/assets/product-photo-coming-soon.svg" &&
       product.imageNote === "Product photo coming soon." &&
       current.images[0] !== "/assets/product-photo-coming-soon.svg";
-    if (!isPublishedPlaceholder && (!previous || JSON.stringify(product.images) !== JSON.stringify(previous))) return product;
+    const stock = getStockPhoto(product.slug, product.images[0]);
+    const isPublishedStock = product.images.length === 1 && stock && product.imageNote === stock.note;
+    if (!isPublishedPlaceholder && !isPublishedStock && (!previous || JSON.stringify(product.images) !== JSON.stringify(previous))) return product;
     return { ...product, images: current.images, imageNote: current.imageNote };
   });
 }
