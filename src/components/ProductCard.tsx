@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Product } from "../data/catalog";
-import { StockPhotoCredit, imageNoteText } from "./StockPhotoCredit";
+import { PhotoNote, imageNoteText } from "./PhotoNote";
 import { useStore } from "../context/StoreContext";
 import { spawnCrumbsFromElement } from "../utils/crumbsCanvas";
 import { updateRelativeMouse } from "../utils/mouseTracker";
@@ -66,7 +66,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {!product.images[0]?.includes("photo-coming-soon") && !product.images[0]?.startsWith("/images/stock/") && product.ingredients.map((ing, idx) => (
+        {!product.images[0]?.includes("photo-coming-soon") && !product.images[0]?.startsWith("/images/examples/") && product.ingredients.map((ing, idx) => (
           <div
             key={`${ing.label}-${idx}`}
             className="Product_Item_Ingredient"
@@ -98,7 +98,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </>
           )}
         </Link>
-        <StockPhotoCredit slug={product.slug} image={product.images[0]} note={product.imageNote} compact />
+        <PhotoNote image={product.images[0]} note={product.imageNote} compact />
       </div>
 
       <div className="Product_Item_Content">

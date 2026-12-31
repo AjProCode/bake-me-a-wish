@@ -4,6 +4,7 @@ import { useStore } from "../context/StoreContext";
 import { spawnCrumbsFromElement } from "../utils/crumbsCanvas";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 import { openWhatsAppOrder } from "../utils/whatsapp";
+import { imageNoteText } from "./PhotoNote";
 import { GrowText } from "./GrowText";
 
 export const CartDrawer: React.FC = () => {
@@ -120,7 +121,7 @@ export const CartDrawer: React.FC = () => {
                       className="Cart_Item_Image Fluid"
                       onClick={() => setCartOpen(false)}
                     >
-                      <img src={item.product.images[0]} alt={item.product.imageNote?.replace(/^Stock photo:\s*/i, "Reference photo: ") || item.product.title} />
+                      <img src={item.product.images[0]} alt={imageNoteText(item.product.imageNote) || item.product.title} />
                     </Link>
 
                     <div className="Cart_Item_Infos">
@@ -133,7 +134,7 @@ export const CartDrawer: React.FC = () => {
                         </Link>
                       </h3>
                       {item.product.imageNote && !item.product.images[0]?.includes("photo-coming-soon") && (
-                        <small className="Stock_Photo_Credit">Reference photo</small>
+                        <small className="Cart_Photo_Note">Example presentation</small>
                       )}
                       {item.variantLabel && (
                         <span className="Variant-Title">{item.variantLabel}</span>

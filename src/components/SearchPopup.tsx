@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
-import { imageNoteText } from "./StockPhotoCredit";
+import { imageNoteText } from "./PhotoNote";
 import { updateRelativeMouse } from "../utils/mouseTracker";
 
 export const SearchPopup: React.FC = () => {
@@ -86,7 +86,7 @@ export const SearchPopup: React.FC = () => {
                         {item.priceLabel || `₹${item.price}`}
                       </span>
                       {item.imageNote && !item.images[0]?.includes("photo-coming-soon") && (
-                        <small className="Search_Live_Photo_Note">Reference photo</small>
+                        <small className="Search_Live_Photo_Note">Example presentation</small>
                       )}
                     </div>
                   </Link>

@@ -34,7 +34,7 @@ for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     assert.ok(images.some(image => image.endsWith("floral-celebration-cake.webp")), "New original design photographs missing from image sitemap");
     assert.ok(images.length >= 7, "Custom cake gallery image coverage incomplete");
   }
-  assert.ok(images.every(image => !image.includes("/images/stock/")), "Stock must not enter the original-image sitemap");
+  assert.ok(images.every(image => !image.includes("/images/examples/") && !image.includes("/images/stock/")), "Illustrative examples must not enter the original-image sitemap");
   if (page.endsWith("/products/coconut-cookies")) assert.equal(images.length, 0, "Illustrative product should not have sitemap images");
   if (page.endsWith("/products/nankhatai")) assert.ok(images.some(image => image.endsWith("nankhatai-ghee-shortbread.webp")), "Verified nankhatai photo missing");
   if (page.endsWith("/products/double-chocolate-muffins")) assert.ok(images.some(image => image.endsWith("double-chocolate-muffin.webp")), "Verified muffin photo missing");
@@ -75,9 +75,10 @@ for (const path of paths) {
     assert.ok(!html.includes('<span class="Product_Photo_Note">'), `Photo note should not cover imagery at ${path}`);
     assert.ok(!html.includes("Stock photo:"), `Old stock badge visible at ${path}`);
 
-    if (html.includes('class="Product_Main_Frame "') && html.match(/class="Product_Main_Frame "[^>]*><img[^>]+src="\/images\/stock\//)) {
-      assert.equal(schema.image, undefined, "Illustrative stock must not be in Product schema");
-      assert.ok(html.includes("Stock_Photo_Credit") && html.includes("Photo credits") && /reference/i.test(html), "Missing stock disclosure or attribution");
+    if (mainPhoto[1].startsWith("/images/examples/")) {
+      assert.equal(schema.image, undefined, "Illustrative examples must not be in Product schema");
+      assert.ok(html.includes("Product_Photo_Note") && html.includes("Example presentation"), "Missing honest presentation context");
+      assert.ok(!html.includes("Photo credits") && !html.includes("Stock_Photo_Credit"), "Obsolete image credits visible");
     }
     if (schema.image) {
       assert.ok(schema.image.length);
@@ -87,6 +88,15 @@ for (const path of paths) {
     }
   }
 }
+const provenance = JSON.parse(await readFile(new URL("../docs/photo-provenance.json", import.meta.url), "utf8"));
+assert.equal(provenance.activeExamples.length, 16);
+for (const entry of provenance.activeExamples) {
+  assert.equal(entry.attributionRequired, false);
+  assert.ok(["Pexels License", "Unsplash License", "CC0 1.0"].includes(entry.license));
+  assert.ok(entry.source && entry.author && entry.licenseUrl);
+  await access(new URL(entry.path.slice(1), dist));
+}
+await assert.rejects(access(new URL("images/stock/", dist)), "Retired attribution-required images must not be deployed without credits");
 const home = await read("index.html");
 assert.ok(home.includes('fetchPriority="high"') || home.includes('fetchpriority="high"'));
 for (const filename of ["admin.html", "spa.html"]) {

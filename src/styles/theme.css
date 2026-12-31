@@ -2948,9 +2948,6 @@ header.FilledSearch:before {
   overflow-wrap: anywhere;
 }
 .Product_Photo_Note p { margin: .25rem 0; }
-.Product_Photo_Note .Stock_Photo_Credit { margin: .2rem 0; }
-.Stock_Photo_Credit summary { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
-.Stock_Photo_Credit summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .Search_Live_Photo_Note { display: block; font-size: .72rem; line-height: 1.3; color: var(--blue); }
 
 /* Focus-visible skip link and stable viewport height on mobile browsers. */
@@ -2958,8 +2955,7 @@ header.FilledSearch:before {
 .Skip_Link:focus { transform: translateY(0); }
 @media (max-width: 768px) { .Hero_Wrapper { height: 75svh; } }
 
-.Stock_Photo_Credit { font-size: .72rem; line-height: 1.35; color: var(--blue); margin: .3rem 0; overflow-wrap: anywhere; }
-.Stock_Photo_Credit a { text-decoration: underline; }
+.Cart_Photo_Note { font-size: .72rem; line-height: 1.35; color: var(--blue); margin: .3rem 0; overflow-wrap: anywhere; }
 
 
 /* Keep the mobile homepage a short edit; the complete menu has its own page. */
