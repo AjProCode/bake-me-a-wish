@@ -18,7 +18,14 @@ export const SearchPopup: React.FC = () => {
         p.subcategory.toLowerCase().includes(q) ||
         p.ingredients.some((i) => i.label.toLowerCase().includes(q))
     ).slice(0, 6);
-  }, [query]);
+  }, [products, query]);
+
+  const q = query.trim().toLowerCase();
+  const intentLinks = [
+    { match: /\b(birthday|custom|designer|personalised|personalized|celebration|anniversary|wedding)\b/, url: "/pages/custom-cakes-lucknow", title: "Custom & celebration cakes", description: "Cake design, flavours and ordering" },
+    { match: /\b(hamper|hampers|gifting|gift|gifts|wholesale|bulk)\b/, url: "/pages/wholesale", title: "Gift hampers & bulk orders", description: "Explore options for special occasions" },
+    { match: /\b(workshop|workshops|class|classes|academy|baking course|baking lessons)\b/, url: "/pages/baking-workshops-lucknow", title: "Baking workshops", description: "Explore baking and cake-decorating workshops" },
+  ].filter((item) => item.match.test(q));
 
   return (
     <>
@@ -26,7 +33,7 @@ export const SearchPopup: React.FC = () => {
         className={`overlay-menu ${searchOpen ? "open" : ""}`}
         onClick={() => setSearchOpen(false)}
       />
-      <div className={`Search_Popup ${searchOpen ? "open" : ""}`} aria-hidden={!searchOpen}>
+      <div className={`Search_Popup ${searchOpen ? "open" : ""}`} aria-hidden={!searchOpen} role="dialog" aria-modal={searchOpen || undefined} aria-label="Search products">
         <div className="Search_Popup_Inner">
           <h2>Search</h2>
 
@@ -67,10 +74,22 @@ export const SearchPopup: React.FC = () => {
 
           {query.trim().length > 0 && (
             <div className="Search_Live_Results">
-              {results.length === 0 ? (
-                <p style={{ color: "var(--blue)", margin: 0 }}>
-                  No treats found matching "{query}"
-                </p>
+              {intentLinks.map((item) => (
+                <Link key={item.url} className="Search_Live_Item Search_Intent_Item" to={item.url} onClick={() => setSearchOpen(false)}>
+                  <div>
+                    <div className="Search_Live_Title">{item.title}</div>
+                    <span className="Search_Live_Price">{item.description}</span>
+                  </div>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              ))}
+              {results.length === 0 && intentLinks.length === 0 ? (
+                <div>
+                  <p style={{ color: "var(--blue)", margin: 0 }}>
+                    No treats found matching "{query}"
+                  </p>
+                  <Link className="Search_All_Products_Link" to="/menu" onClick={() => setSearchOpen(false)}>View all products ↗</Link>
+                </div>
               ) : (
                 results.map((item) => (
                   <Link

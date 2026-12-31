@@ -118,8 +118,53 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [lang]);
 
   useEffect(() => {
-    document.body.style.overflowY = cartOpen || mobileMenuOpen ? "hidden" : "auto";
-  }, [cartOpen, mobileMenuOpen]);
+    const mobile = window.matchMedia("(max-width: 768px)").matches;
+    document.body.style.overflowY = cartOpen || mobileMenuOpen || (mobile && (searchOpen || datePickerOpen)) ? "hidden" : "auto";
+    return () => { document.body.style.overflowY = ""; };
+  }, [cartOpen, mobileMenuOpen, searchOpen, datePickerOpen]);
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 768px)").matches) return;
+    const active = datePickerOpen ? ".Date_Picker_Popup.Open" :
+      cartOpen ? ".Cart_Drawer.open" :
+      mobileMenuOpen ? ".Menu_Drawer.open" :
+      searchOpen ? ".Search_Popup.open" : null;
+    if (!active) return;
+    const dialog = document.querySelector<HTMLElement>(active);
+    if (!dialog) return;
+    const trigger = document.activeElement as HTMLElement | null;
+    const controls = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]'
+    )).filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+    const initialControl = dialog.querySelector<HTMLElement>(searchOpen && !datePickerOpen && !cartOpen && !mobileMenuOpen ? 'input[type="search"]' : 'button.Drawer_Close');
+    initialControl?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        if (datePickerOpen) setDatePickerOpen(false);
+        else if (cartOpen) setCartOpen(false);
+        else if (mobileMenuOpen) setMobileMenuOpen(false);
+        else setSearchOpen(false);
+      }
+      if (e.key === "Tab") {
+        const list = controls();
+        const first = list[0], last = list[list.length - 1];
+        if (!first || !last) return;
+        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+          e.preventDefault(); first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      // Restore focus after close, but don't jump the page or focus a detached
+      // product link when the customer has navigated.
+      if (trigger?.isConnected && !dialog.contains(trigger)) trigger.focus({ preventScroll: true });
+    };
+  }, [cartOpen, mobileMenuOpen, searchOpen, datePickerOpen]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);

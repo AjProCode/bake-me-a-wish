@@ -89,7 +89,7 @@ for (const path of paths) {
   }
 }
 const provenance = JSON.parse(await readFile(new URL("../docs/photo-provenance.json", import.meta.url), "utf8"));
-assert.equal(provenance.activeExamples.length, 16);
+assert.equal(provenance.activeExamples.length, 17);
 for (const entry of provenance.activeExamples) {
   assert.equal(entry.attributionRequired, false);
   assert.ok(["Pexels License", "Unsplash License", "CC0 1.0"].includes(entry.license));

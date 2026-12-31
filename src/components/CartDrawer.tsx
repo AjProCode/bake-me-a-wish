@@ -82,7 +82,7 @@ export const CartDrawer: React.FC = () => {
         onClick={() => setCartOpen(false)}
       />
 
-      <div className={`Cart_Drawer ${cartOpen ? "open" : ""}`} aria-hidden={!cartOpen}>
+      <div className={`Cart_Drawer ${cartOpen ? "open" : ""}`} aria-hidden={!cartOpen} role="dialog" aria-modal={cartOpen && !datePickerOpen || undefined} aria-label="Cart">
         <div className="Drawer_Top">
           <h2>Cart</h2>
           <button
@@ -160,7 +160,7 @@ export const CartDrawer: React.FC = () => {
 
                       <div className="Cart_Item_Change">
                         <div className="Quantity_Selector">
-                          <div
+                          <button type="button" aria-label="Decrease quantity"
                             className="Minus_Button Quantity_Selector_Button"
                             onMouseEnter={(e) => spawnCrumbsFromElement(e.currentTarget)}
                             onClick={(e) => {
@@ -169,14 +169,14 @@ export const CartDrawer: React.FC = () => {
                             }}
                           >
                             <span>-</span>
-                          </div>
+                          </button>
                           <input
                             type="number"
                             value={item.quantity}
                             readOnly
                             aria-label="Quantity"
                           />
-                          <div
+                          <button type="button" aria-label="Increase quantity"
                             className="Plus_Button Quantity_Selector_Button"
                             onMouseEnter={(e) => spawnCrumbsFromElement(e.currentTarget)}
                             onClick={(e) => {
@@ -185,7 +185,7 @@ export const CartDrawer: React.FC = () => {
                             }}
                           >
                             <span>+</span>
-                          </div>
+                          </button>
                         </div>
 
                         <button
@@ -240,6 +240,10 @@ export const CartDrawer: React.FC = () => {
       {/* 48h Advance Pickup / Delivery Modal -> WhatsApp */}
       <div
         className={`Date_Picker_Popup ${datePickerOpen ? "Open" : ""}`}
+        aria-hidden={!datePickerOpen}
+        role="dialog"
+        aria-modal={datePickerOpen || undefined}
+        aria-label="Schedule your order"
         onClick={(e) => {
           if (e.target === e.currentTarget) setDatePickerOpen(false);
         }}
