@@ -113,7 +113,7 @@ export const HomePage: React.FC = () => {
     <>
       <SeoMetadata
         title="Eggless Bakery & Custom Cakes in Lucknow | Bake Me A Wish"
-        description="Order 100% eggless custom cakes, cookies, brownies and festive hampers from Bake Me A Wish in Gomti Nagar, Lucknow. Freshly baked to order."
+        description="Order 100% eggless cakes online in Lucknow via WhatsApp. Bake Me A Wish makes custom cakes, cookies, brownies and festive hampers fresh in Gomti Nagar."
         path="/"
         keywords="eggless cakes Lucknow, custom cake Gomti Nagar, bakery Lucknow Uttar Pradesh, cookies Lucknow, brownies Lucknow, Bake Me A Wish"
       />
@@ -463,9 +463,9 @@ export const HomePage: React.FC = () => {
 
         <div className="Collections_CTA_Text">
           <p>
-            Ordering a custom cake or dessert hamper at Bake Me A Wish Lucknow is effortless and
-            personal. Browse our 100% eggless celebration cakes, tea-time loaves, cookies, and
-            treats, then send your order straight to our WhatsApp (+91 77059 82880).
+            Order cakes online in Lucknow with a personal touch. Browse our 100% eggless
+            celebration cakes, tea-time loaves, cookies, and treats, then send your order
+            enquiry straight to our WhatsApp (+91 77059 82880).
           </p>
           <p>
             Every creation is baked fresh to order with a 48-hour advance notice (50% advance at

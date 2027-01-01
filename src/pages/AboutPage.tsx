@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ABOUT_TIMELINE } from "../data/catalog";
 import { useScrollAnimations } from "../hooks/useScrollAnimations";
 import { SeoMetadata } from "../components/SeoMetadata";
@@ -26,13 +27,14 @@ export const AboutPage: React.FC = () => {
         <div className="Page_Content About_Content Cool_Anim Fade">
           <p>
             Bake Me A Wish is a women-owned specialized home bakery and baking academy in Vikrant
-            Khand, Gomti Nagar, Lucknow, founded by chef and baker Reshu Jindal.
+            Khand, Gomti Nagar, Lucknow, founded by chef and baker Reshu Jindal. Explore our
+            {" "}<Link className="Local_Text_Link" to="/pages/baking-workshops-lucknow">baking classes and workshops in Lucknow</Link>.
           </p>
           <p>
             Known across Lucknow for 100% eggless custom celebration cakes, aromatic tea-time
             loaves, fudgy brownies, gluten-free ragi cookies, Tres Leches tubs, Tiramisu, and
             curated festive hampers — every order is baked fresh with pure ingredients and
-            attention to detail.
+            attention to detail. For our products and prices, browse the <Link className="Local_Text_Link" to="/menu">full bakery menu</Link>.
           </p>
         </div>
       </section>
