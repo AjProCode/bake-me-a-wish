@@ -32,7 +32,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ type }) => {
       ? {
           title: "Custom Eggless Cakes in Lucknow, UP | Bake Me A Wish",
           description:
-            "Order 100% eggless celebration cakes and tea cakes in Gomti Nagar, Lucknow. Custom flavours and designs, freshly baked with 48-hour advance booking.",
+            "Order eggless cakes online in Lucknow via WhatsApp: celebration cakes and tea-time loaves, freshly baked in Gomti Nagar with 48-hour advance booking.",
           keywords: "eggless cake Lucknow, custom birthday cake Lucknow, celebration cakes Gomti Nagar, tea cakes Uttar Pradesh",
         }
       : {
@@ -78,15 +78,18 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ type }) => {
             ) : type === "cakes" ? (
               <>
                 <p>
-                  100% eggless Celebration Cakes (½ kg &amp; 1 kg) and Tea Time Cakes crafted fresh
-                  to order. Custom flavours, fondant themes, and bespoke designs available upon
-                  request.
+                  Order 100% eggless cakes online in Lucknow via WhatsApp. Our celebration cakes
+                  (½ kg &amp; 1 kg) and tea-time cakes are baked fresh in Gomti Nagar, with custom
+                  flavours, fondant themes, and bespoke designs available upon request.
                 </p>
                 <p>
-                  48-hour advance order • 50% advance at booking and 50% at pickup; delivery at
-                  actuals.
+                  Choose your cake and add it to your cart, then send your order enquiry on WhatsApp.
+                  48-hour advance booking • 50% advance at booking and 50% at pickup; delivery at actuals.
                 </p>
-                <Link className="Local_Text_Link" to="/pages/custom-cakes-lucknow">Explore custom birthday &amp; celebration cake designs ↗</Link>
+                <div className="Local_Actions">
+                  <Link className="Local_Text_Link" to="/pages/custom-cakes-lucknow">Explore custom birthday &amp; celebration cake designs ↗</Link>
+                  <Link className="Local_Text_Link" to="/menu">See the full bakery menu &amp; prices ↗</Link>
+                </div>
               </>
             ) : (
               <>

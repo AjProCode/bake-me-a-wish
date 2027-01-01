@@ -15,14 +15,14 @@ const sections = [
 export const LocalMenuPage: React.FC = () => (
   <section className="Section SectionPadded Local_Search_Page">
     <SeoMetadata title="Bakery Menu & Prices in Lucknow | Bake Me A Wish"
-      description="See the full eggless bakery menu in Gomti Nagar, Lucknow: custom cakes, tea cakes, cookies, brownies, cupcakes, desserts and prices. Order via WhatsApp."
+      description="Browse our eggless bakery menu and prices in Lucknow, then order online via WhatsApp: custom cakes, tea cakes, cookies, brownies, cupcakes and desserts."
       path="/menu" keywords="bakery menu Lucknow, cake prices Lucknow, eggless cakes menu Gomti Nagar"
       image="/images/bmw/choco-chip-muffins.webp"
       structuredData={{ "@context": "https://schema.org", "@type": "ItemList", name: "Bake Me A Wish bakery menu", itemListElement: ALL_PRODUCTS.map((p, i) => ({ "@type": "ListItem", position: i+1, name: p.title, url: `${SITE_URL}/products/${p.slug}` })) }} />
     <div className="Local_Page_Intro">
       <p className="Local_Eyebrow">THE GOOD STUFF · 100% EGGLESS</p>
       <h1>Our bakery menu in Lucknow</h1>
-      <p>Freshly baked to order at Bake Me A Wish in Vikrant Khand, Gomti Nagar. Browse all our cakes, cookies and desserts, compare listed sizes and prices, then choose what you'd like.</p>
+      <p>Freshly baked to order at Bake Me A Wish in Vikrant Khand, Gomti Nagar. Browse cakes, cookies and desserts, compare sizes and prices, and order online via WhatsApp for pickup or confirmed delivery in Lucknow.</p>
       <div className="Local_Actions">
         <a className="Local_Button" href={buildWhatsAppUrl("Hi Bake Me A Wish! I'd like to order from your bakery menu.")} rel="noreferrer" target="_blank">Order on WhatsApp ↗</a>
         <a className="Local_Text_Link" href={MAPS_URL} target="_blank" rel="noreferrer">Find us on Google Maps ↗</a>
