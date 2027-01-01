@@ -86,7 +86,7 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
     const offers: Record<string, unknown> = {
       "@type": "Offer",
       priceCurrency: "INR",
-      price: product.price,
+      price: product.price * minQty,
       availability: unavailable ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       url: `${SITE_URL}/products/${product.slug}`,
       seller: { "@id": `${SITE_URL}/#bakery` },
@@ -95,12 +95,12 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
       product.variants?.filter((variant) => variant.available !== false) ?? [];
     if (availableVariants.length > 1) {
       offers["@type"] = "AggregateOffer";
-      offers.lowPrice = Math.min(...availableVariants.map((variant) => variant.price));
-      offers.highPrice = Math.max(...availableVariants.map((variant) => variant.price));
+      offers.lowPrice = Math.min(...availableVariants.map((variant) => variant.price * minQty));
+      offers.highPrice = Math.max(...availableVariants.map((variant) => variant.price * minQty));
       offers.offerCount = availableVariants.length;
       delete offers.price;
     } else if (availableVariants.length === 1) {
-      offers.price = availableVariants[0].price;
+      offers.price = availableVariants[0].price * minQty;
     }
 
     return {
@@ -113,7 +113,7 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
       brand: { "@type": "Brand", name: "Bake Me A Wish" },
       offers,
     };
-  }, [product, unavailable]);
+  }, [product, unavailable, minQty]);
 
   const availableFlavours = useMemo(() => {
     if (product.flavours && product.flavours.length > 0) return product.flavours;
@@ -229,7 +229,7 @@ const ProductDetails: React.FC<{ product: Product }> = ({ product }) => {
                 <span className="Separator_Dot" />
               </>
             )}
-            <span>₹{displayPrice.toLocaleString("en-IN")}</span>
+            <span>{minQty > 1 ? `₹${(displayPrice * minQty).toLocaleString("en-IN")} minimum` : `₹${displayPrice.toLocaleString("en-IN")}`}</span>
           </div>
 
           {product.ingredients.length > 0 && (

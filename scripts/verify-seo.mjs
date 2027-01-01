@@ -42,6 +42,19 @@ for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
 }
 assert.ok(galleryImages.size >= 15, "Sitemap should expose genuine bakery photographs");
 
+// The minimum purchasable total must be represented in schema and on-page copy,
+// while the existing catalogue continues to use the per-piece price.
+const minimumOrderPrices = new Map([
+  ["vanilla-cupcakes", [60, 240]],
+  ["chocolate-cupcakes", [60, 240]],
+  ["truffle-cupcakes", [80, 320]],
+  ["lemon-blueberry-cupcakes", [100, 400]],
+  ["snickers-cupcakes", [100, 400]],
+  ["biscoff-cupcakes", [100, 400]],
+  ["citrus-bloom-cupcakes", [100, 400]],
+  ["choco-chip-muffins", [70, 280]],
+  ["double-chocolate-muffins", [80, 320]],
+]);
 const titles = new Set();
 for (const path of paths) {
   const html = await read(path === "/" ? "index.html" : `${path.slice(1)}.html`);
@@ -67,6 +80,13 @@ for (const path of paths) {
     assert.equal(schema.sku, path.split("/").at(-1));
     assert.equal(schema.offers.url, site + path);
     assert.equal(schema.offers.priceCurrency, "INR");
+    const minimum = minimumOrderPrices.get(schema.sku);
+    if (minimum) {
+      const [unitPrice, minimumTotal] = minimum;
+      assert.equal(schema.offers.price, minimumTotal, `Incorrect minimum offer price at ${path}`);
+      assert.ok(html.includes(`₹${unitPrice} each`), `Missing unit price at ${path}`);
+      assert.ok(html.includes(`₹${minimumTotal} minimum`), `Missing visible minimum total at ${path}`);
+    }
     assert.ok(schema.name && schema.description);
     const mainPhoto = html.match(/class="Product_Main_Frame "[^>]*><img[^>]+src="([^"]+)"/);
     assert.ok(mainPhoto, `No product photo rendered at ${path}`);
